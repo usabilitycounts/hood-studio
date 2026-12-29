@@ -175,8 +175,8 @@ nav a:first-child{margin:0 auto 0 -12px;color:var(--foreground);font-weight:600}
 .idx{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:var(--space-3);margin-top:var(--space-5)}
 .idx button{display:flex;flex-direction:column;text-align:left;padding:var(--space-3);font-size:var(--text-sm);line-height:1.4}.idx button>*{width:100%}.idx b{letter-spacing:-.01em;font-size:var(--text-base);font-weight:600}
 footer{margin-top:var(--gap-section);border-top:1px solid var(--border);padding-block:var(--space-7)}
-footer .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-5) var(--space-6)}
-footer h2{grid-column:1/-1}footer h2{font-size:var(--text-xl)}footer h3{margin-bottom:var(--space-2)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);margin-top:var(--space-4)}.cards li{padding:var(--space-5)}
+footer h2{font-size:var(--text-xl)}footer h3{margin-bottom:var(--space-2)}
 footer p a{color:var(--foreground);text-underline-offset:3px}
 #up{position:fixed;right:24px;bottom:24px;z-index:4;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#000;color:#fff;box-shadow:0 0 0 1px light-dark(transparent,#ffffff52),0 6px 20px #00000047;transition:opacity .2s,transform .2s,visibility .2s}
 #up:hover{background:#262626}#up:not(.on){opacity:0;visibility:hidden;transform:translateY(8px)}
@@ -212,7 +212,7 @@ dialog[open]{display:flex;flex-direction:column}
 .notes li{padding:var(--space-2) 0;border-top:1px solid var(--border)}.notes li:first-child{border-top:0}
 
 /* Screen sizes */
-@media(min-width:1280px){.dbar .name{font-size:var(--text-2xl)}}
+@media(min-width:1280px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.dbar .name{font-size:var(--text-2xl)}}
 @media(min-width:1024px){.dhead{flex-wrap:nowrap}#dwhere{flex:none}}
 @media(max-width:900px){.pair{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:641px) and (max-width:760px){nav a:first-child span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
@@ -220,7 +220,7 @@ dialog[open]{display:flex;flex-direction:column}
 /* Phones: one column, panels edge to edge, a menu for the links and dropdowns for the toggle groups */
 @media(max-width:640px){
 .in{width:calc(100% - 32px)}
-.maps,.fig,footer .in,.row{grid-template-columns:minmax(0,1fr)}
+.maps,.fig,.cards,.row{grid-template-columns:minmax(0,1fr)}
 nav{gap:0}nav a:not(:first-child){display:none}nav a:first-child{margin-left:-8px;padding-inline:var(--space-2) var(--space-1)}nav a:first-child span{overflow:hidden;text-overflow:ellipsis}
 #theme{width:40px;margin:0}#burger{display:grid}#up{right:16px;bottom:16px}
 .scene{min-height:320px}.bar{gap:var(--space-2);padding:var(--space-3)}#pick{width:100%;margin:0}.side{padding:var(--space-5) var(--space-4)}.fine,.pair,.group summary{padding-inline:var(--space-4)}.row{padding-bottom:var(--space-2)}
@@ -326,14 +326,16 @@ dialog,#detail{inset:0;width:100vw;max-width:none;height:100dvh;border-radius:0;
 
 <footer id="notes"><div class="in">
   <h2>Reading the figures</h2>
-  <div><h3>What the percentages show</h3><p>The share of renters in each area. The descriptions of who lives there are broad strokes, not counts.</p></div>
-  <div><h3>Borders do not line up</h3><p>The cities draw their own areas. Some figures cover a wider area than the name suggests, and seven Seattle ones cover only the dense core. Each pair carries its own note.</p></div>
-  <div><h3>Where a figure is missing</h3><p>Pike Place, the Ferry Building, Fisherman’s Wharf and Jackson Square have no separate figure. Telegraph Avenue is in Berkeley, so it has none either. In Portland, neither do Saturday Market, the Jade District, the Portland State campus, the Central Eastside or the Northwest Industrial area.</p></div>
-  <div><h3>Where the figures come from</h3><p>All are from the American Community Survey, but not from the same years. Seattle’s are from the <a href="https://data-seattlecitygis.opendata.arcgis.com/datasets/ac2d58e75faa46628a148939199b4f8d_0">city’s 2020 to 2024 table</a>, San Francisco’s from the <a href="https://default.sfplanning.org/publications_reports/SF_NGBD_SocioEconomic_Profiles/2012-2016_ACS_Profile_Neighborhoods_Final.pdf">city’s 2012 to 2016 profiles</a>, and Portland’s are 100 minus the homeownership rate in the <a href="https://www.portland.gov/civic/myneighborhood/neighborhood-profile-maps">city’s neighborhood profiles</a>, 2017 to 2021.</p></div>
-  <div><h3>Where the maps come from</h3><p>Outlines are from <a href="https://catalog.data.gov/dataset/neighborhood-map-atlas-neighborhoods">Seattle’s Neighborhood Map Atlas</a>, <a href="https://data.sfgov.org/d/pty2-tcw4">San Francisco’s neighborhood finder</a> and <a href="https://gis-pdx.opendata.arcgis.com/datasets/1e95d9b9076742ed9a71de0535ac255c_3">City of Portland neighborhood boundaries</a>, simplified. They can differ from the areas the renter figures cover.</p></div>
-  <div><h3>About the descriptions</h3><p>They were written in December 2026 as a general introduction. Transit routes and shops change, so check before you rely on one.</p></div>
-  <div><h3>About the picture</h3><p>The skyline is an AI-generated picture that puts the three cities side by side. It is not a photograph of a real view.</p></div>
-  <div><h3>How the places were matched</h3><p>The Portland matches are editorial picks, and so are 14 of the San Francisco ones. Treat them as a starting point. San Francisco and Portland were each matched to Seattle, not to each other, so comparisons between those two go by way of a Seattle neighborhood they share.</p></div>
+  <ul class="cards">
+    <li class="card"><h3>What the numbers show</h3><p>Each figure is the share of occupied homes that are rented. The lines about who lives there are broad strokes, not counts, meant to give a sense of the place.</p></li>
+    <li class="card"><h3>Where figures come from</h3><p>All use the American Community Survey, in different years: <a href="https://data-seattlecitygis.opendata.arcgis.com/datasets/ac2d58e75faa46628a148939199b4f8d_0">Seattle</a> 2020 to 2024, <a href="https://default.sfplanning.org/publications_reports/SF_NGBD_SocioEconomic_Profiles/2012-2016_ACS_Profile_Neighborhoods_Final.pdf">San Francisco</a> 2012 to 2016 and <a href="https://www.portland.gov/civic/myneighborhood/neighborhood-profile-maps">Portland</a> 2017 to 2021, based on homeownership rates.</p></li>
+    <li class="card"><h3>Borders do not line up</h3><p>Each city draws its own areas. Some figures cover a wider area than the name suggests, and seven Seattle ones cover only the dense core. Each match says so.</p></li>
+    <li class="card"><h3>Missing figures</h3><p>Nine places have no figure of their own, such as Pike Place, Jackson Square and the Jade District. Most are too small or unofficial for the cities to report on.</p></li>
+    <li class="card"><h3>How places were matched</h3><p>All Portland matches and 14 San Francisco ones are editorial picks, so treat them as a starting point. Those two cities are compared by way of Seattle.</p></li>
+    <li class="card"><h3>Where maps come from</h3><p>Outlines are simplified from city maps of <a href="https://catalog.data.gov/dataset/neighborhood-map-atlas-neighborhoods">Seattle</a>, <a href="https://data.sfgov.org/d/pty2-tcw4">San Francisco</a> and <a href="https://gis-pdx.opendata.arcgis.com/datasets/1e95d9b9076742ed9a71de0535ac255c_3">Portland</a>. They can differ from the areas that the renter figures cover, so use them as a rough guide.</p></li>
+    <li class="card"><h3>About the descriptions</h3><p>They were written in December 2026 as a general introduction to each place. Transit routes, shops and restaurants change, so check before you rely on one.</p></li>
+    <li class="card"><h3>About the picture</h3><p>The skyline is a picture made with AI that puts landmarks from all three cities side by side on the water. It is not a photograph, and no such view exists.</p></li>
+  </ul>
 </div></footer>
 
 <button id="up" type="button" aria-label="Back to top"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg></button>
