@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Turns the three city boundary files into ../maps.js. Run: python3 make_maps.py
+seattle.geojson also holds Southcenter, which is in the city of Tukwila (its Tukwila Urban Center outline, from gisportal.tukwilawa.gov).
 A place is drawn from the named areas below, or as a dot (lon, lat) where the city has no matching area."""
 import json, math, pathlib
 H = pathlib.Path(__file__).parent; W, T = 400, 480      # every map frame, in its own units
@@ -13,7 +14,8 @@ SEA = {'capitol-hill': 'Broadway,Stevens', 'downtown': 'Central Business Distric
  'columbia-city': 'Columbia City', 'rainier-beach': 'Rainier Beach', 'georgetown': 'Georgetown', 'sodo': 'SODO,Industrial District', 'south-park': 'South Park',
  'west-seattle-junction': (-122.3868, 47.5613), 'alki': 'Alki',
  'montlake': 'Montlake', 'wedgwood-view-ridge': 'Wedgwood,View Ridge', 'maple-leaf': 'Maple Leaf', 'crown-hill': 'Crown Hill', 'bitter-lake': 'Bitter Lake', 'mount-baker': 'Mount Baker',
- 'seward-park': 'Seward Park', 'othello': (-122.2813, 47.5379), 'fauntleroy': 'Fauntleroy', 'high-point': 'High Point', 'delridge': 'North Delridge'}
+ 'seward-park': 'Seward Park', 'othello': (-122.2813, 47.5379), 'fauntleroy': 'Fauntleroy', 'high-point': 'High Point', 'delridge': 'North Delridge',
+ 'southcenter': 'Southcenter'}
 SF = {'castro': 'Castro', 'mission-valencia': 'Mission', 'fidi-union-square': 'Financial District,Downtown / Union Square', 'ferry-building-fisherman-s-wharf': 'Fishermans Wharf,Northern Waterfront',
  'soma': 'South of Market', 'polk': 'Polk Gulch', 'jackson-square': (-122.4028, 37.7966), 'chinatown': 'Chinatown', 'japantown': 'Japantown', 'mission-bay': 'Mission Bay',
  'lower-nob-hill': 'Lower Nob Hill', 'fillmore': 'Western Addition', 'civic-center-hayes-valley': 'Civic Center,Hayes Valley', 'pacific-heights': 'Pacific Heights', 'sea-cliff': 'Seacliff',
@@ -23,7 +25,18 @@ SF = {'castro': 'Castro', 'mission-valencia': 'Mission', 'fidi-union-square': 'F
  'ocean-beach-outer-richmond': 'Outer Richmond', 'ocean-beach-sunset': 'Outer Sunset',
  'ashbury-heights': 'Ashbury Heights', 'miraloma-park': 'Miraloma Park', 'sunnyside': 'Sunnyside', 'parkside': 'Parkside', 'parkmerced': 'Parkmerced', 'ingleside-terraces': 'Ingleside Terraces',
  'forest-hill': 'Forest Hill', 'sutro-heights': 'Sutro Heights', 'hunters-point': 'Hunters Point', 'portola': 'Portola', 'oceanview': 'Oceanview', 'russian-hill': 'Russian Hill', 'tenderloin': 'Tenderloin',
- 'presidio-heights': 'Presidio Heights'}
+ 'presidio-heights': 'Presidio Heights',
+ 'nob-hill': 'Nob Hill', 'south-beach': 'South Beach', 'rincon-hill': 'Rincon Hill', 'telegraph-hill': 'Telegraph Hill', 'showplace-square': 'Showplace Square', 'duboce-triangle': 'Duboce Triangle',
+ 'alamo-square': 'Alamo Square', 'mission-dolores': 'Mission Dolores', 'lower-haight': 'Lower Haight', 'cow-hollow': 'Cow Hollow', 'lone-mountain': 'Lone Mountain', 'parnassus-heights': 'Parnassus Heights',
+ 'buena-vista': 'Buena Vista', 'laurel-heights': 'Laurel Heights / Jordan Park', 'lake-street': 'Lake Street', 'crocker-amazon': 'Crocker Amazon', 'golden-gate-heights': 'Golden Gate Heights', 'diamond-heights': 'Diamond Heights',
+ 'mission-terrace': 'Mission Terrace', 'ingleside': 'Ingleside', 'silver-terrace': 'Silver Terrace', 'little-hollywood': 'Little Hollywood', 'westwood-park': 'Westwood Park', 'forest-knolls': 'Forest Knolls',
+ 'merced-heights': 'Merced Heights', 'treasure-island': 'Treasure Island', 'presidio': 'Presidio National Park',
+ 'presidio-terrace': 'Presidio Terrace', 'anza-vista': 'Anza Vista', 'union-street': 'Union Street', 'panhandle': 'Panhandle', 'mint-hill': 'Mint Hill', 'yerba-buena-island': 'Yerba Buena Island',
+ 'lakeshore': 'Lakeshore', 'clarendon-heights': 'Clarendon Heights', 'midtown-terrace': 'Midtown Terrace', 'laguna-honda': 'Laguna Honda', 'upper-market': 'Upper Market', 'dolores-heights': 'Dolores Heights',
+ 'central-waterfront': 'Central Waterfront', 'fairmount': 'Fairmount', 'peralta-heights': 'Peralta Heights', 'holly-park': 'Holly Park', 'merced-manor': 'Merced Manor', 'balboa-terrace': 'Balboa Terrace',
+ 'mount-davidson-manor': 'Mt. Davidson Manor', 'monterey-heights': 'Monterey Heights', 'westwood-highlands': 'Westwood Highlands', 'sunnydale': 'Sunnydale', 'india-basin': 'India Basin', 'candlestick-point': 'Candlestick Point SRA',
+ 'cayuga': 'Cayuga', 'bret-harte': 'Bret Harte', 'university-mound': 'University Mound', 'st-mary-s-park': 'St. Marys Park', 'aquatic-park-fort-mason': 'Aquatic Park / Ft. Mason', 'cathedral-hill': 'Cathedral Hill',
+ 'lower-pacific-heights': 'Lower Pacific Heights', 'corona-heights': 'Corona Heights', 'eureka-valley': 'Eureka Valley', 'sherwood-forest': 'Sherwood Forest'}
 PDX = {'buckman': 'BUCKMAN', 'nob-hill': 'NORTHWEST DISTRICT', 'downtown-portland': 'PORTLAND DOWNTOWN', 'saturday-market-waterfront-park': (-122.6702, 45.5226), 'pearl-district': 'PEARL DISTRICT',
  'old-town': 'OLD TOWN', 'old-town-chinatown': (-122.6735, 45.5262), 'jade-district': (-122.5787, 45.5046), 'south-waterfront': (-122.6714, 45.4985), 'marquam-hill': 'HOMESTEAD', 'goose-hollow': 'GOOSE HOLLOW',
  'albina': 'ELIOT', 'lloyd-district': 'LLOYD', 'southwest-hills': 'SOUTHWEST HILLS', 'mississippi': 'BOISE', 'st-johns': 'ST. JOHNS', 'hawthorne': 'SUNNYSIDE', 'richmond': 'RICHMOND', 'mount-tabor': 'MT. TABOR',
@@ -80,13 +93,27 @@ def build(file, key, places, prefix, pad, tol=.35, frame=None):
         at[prefix+i] = d([r for n, R in F if used.get(n) == i for r in R]) if isinstance(v, str) else [round(t, 1) for t in pr(v)]
         assert at[prefix+i], i
     return dict(rest=d([r for n, R in F if n not in used for r in R]), at=at), pr, F
-sea, ps, _ = build('seattle.geojson', 'S_HOOD', SEA, '', 6, frame=(-122.436, 47.4965, -122.236, 47.734))
+sea, ps, _ = build('seattle.geojson', 'S_HOOD', SEA, '', 6, frame=(-122.436, 47.4320, -122.236, 47.734))
 sf, pf, _ = build('sf.geojson', 'name', SF, 'sf-', 10, frame=(-122.516, 37.708, -122.357, 37.812))
 pdx, pp, PF = build('portland.geojson', 'NAME', PDX, 'pdx-', 12)
 land = lambda pr, L: 'M' + 'L'.join('%s %s' % tuple(f(t) for t in pr(p)) for p in L) + 'Z'
-sea['land'] = land(ps, [(-122.392, 47.525), (-122.250, 47.525), (-122.236, 47.45), (-122.375, 47.45)]) + land(ps, [(-122.367, 47.72), (-122.284, 47.72), (-122.282, 47.78), (-122.385, 47.78)])
+# Around Seattle, land fills the frame and the census water areas are drawn over it. Both run past the sides, which the expanded map shows
+def clip(q, axis, edge, side):                         # Sutherland-Hodgman, one side of the frame at a time
+    o = []
+    for a, b in zip(q, q[1:]+q[:1]):
+        i, j = (a[axis]-edge)*side >= 0, (b[axis]-edge)*side >= 0
+        if i: o.append(a)
+        if i != j: t = (edge-a[axis])/(b[axis]-a[axis]); o.append((a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t))
+    return o
+sea['land'] = path([(-300, -60), (W+300, -60), (W+300, T+60), (-300, T+60)]); sea['water'] = ''
+for r in json.load(open(H/'seattle-water.json'))['rings']:
+    q = [ps(p) for p in r[:-1]]
+    for side in ((0, -300, 1), (0, W+300, -1), (1, -60, 1), (1, T+60, -1)): q = clip(q, *side) if q else q
+    if len(q) < 3: continue
+    h = len(q)//2; q = dp(q[:h+1], .6)[:-1] + dp(q[h:]+q[:1], .6)[:-1]
+    if len(q) > 2 and abs(sum(a[0]*b[1]-b[0]*a[1] for a, b in zip(q, q[1:]+q[:1]))) > 12: sea['water'] += path(q)
 sf['land'] = land(pf, [(-122.5015, 37.712), (-122.394, 37.712), (-122.385, 37.60), (-122.497, 37.60)])
-sea['words'] = [['Puget Sound', *ps((-122.436, 47.625))], ['Lake Washington', *ps((-122.243, 47.640))]]
+sea['words'] = [['Puget Sound', *ps((-122.436, 47.625))], ['Lake Washington', *ps((-122.226, 47.668))]]
 sf['words'] = [['Pacific Ocean', 48, 96], ['San Francisco Bay', 190, 48]]
 # The Willamette: Portland's areas meet at mid-river, so the river is the line that west and east bank areas share
 west = {'LINNTON', 'NORTHWEST DISTRICT', 'NORTHWEST INDUSTRIAL', 'PEARL DISTRICT', 'OLD TOWN', 'PORTLAND DOWNTOWN', 'SOUTH PORTLAND', 'FOREST PARK'}
