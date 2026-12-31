@@ -38,4 +38,4 @@ if __name__ == '__main__':
     people = json.loads((H.parent/'people.js').read_text().split('const PEOPLE = ')[1].split(';')[0])
     print(len(race), 'places; no figure:', thin); print('population differs from people.js:', {k: (v, total[k]) for k, v in people.items() if v != total[k]})
     for c in counties: n = sum(b[2] for b in B[c]); print(c, len(B[c]), n, [round(100*sum(b[3][k] for b in B[c])/n, 1) for k in range(len(GROUPS))])
-    for k in ('chinatown-international-district', 'central-district', 'south-park', 'laurelhurst', 'rainier-beach', 'southcenter', 'sf-chinatown', 'sf-bayview', 'pdx-cully', 'pdx-albina'): print(k, race.get(k))
+    for k in ('chinatown-international-district', 'central-district', 'south-park', 'laurelhurst', 'rainier-beach', 'white-center', 'sf-chinatown', 'sf-bayview', 'pdx-cully', 'pdx-albina'): print(k, race.get(k))

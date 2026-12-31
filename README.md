@@ -1,6 +1,6 @@
 # Hood Studio
 
-A page that matches neighborhoods in Seattle, San Francisco and Portland by feel, with who lives there and how many rent.
+A page that matches neighborhoods in Seattle, San Francisco, Portland and Edinburgh by feel, with who lives there and how many rent.
 
 [See the public page](https://claude.ai/artifact/GKnCM94ijVhn8poSNHFkFK)
 
@@ -26,8 +26,12 @@ python3 -m http.server 5500
 - `who.js`: the "Who lives there" text for every neighborhood, written from the figures `map-source/make_who.py` prints
 - `pros.js`: three pros and three cons for every place, written by hand
 - `places.js`: about six recommended third places for every place, picked by hand from OpenStreetMap on 12/29/26
+- `bars.js`: five bars for every place, made by `map-source/make_bars.py` from OpenStreetMap, with the hand picks listed in the script
 - `buses.js`: the bus lines that stop in every place, with their official pages, made by `map-source/make_buses.py`. Run it again after a service change, and update the King County list address at the top first
-- `skyline-day.webp` and `skyline-night.webp`: the header picture, generated with AI
+- `edinburgh.js`: everything written by hand for Edinburgh: the text for its 60 places and its matches with Seattle
+- `edinburgh-data.js`: Edinburgh's map, population, renters, ethnic groups and buses, made by `map-source/make_edinburgh.py`
+- `edinburgh-spots.js`: Edinburgh's third places and bars, made by `map-source/make_edinburgh_spots.py` from the names in `map-source/edinburgh-picks.txt`
+- `skyline-day.webp` and `skyline-night.webp`: the header picture, generated with AI (Edinburgh was made separately and joined onto the right end)
 - `old-drawing/`: the earlier drawn skyline, no longer used
 
 ## Rebuild the maps, walkability and population
@@ -38,10 +42,14 @@ python3 -m http.server 5500
 cd map-source && python3 make_maps.py && python3 make_walk.py && python3 make_people.py
 ```
 
-## Southcenter
+## Edinburgh
 
-Southcenter is in the city of Tukwila, not Seattle. Its outline is the Tukwila Urban Center, from the [city's map server](https://gisportal.tukwilawa.gov/server/rest/services/Tukwila_iMap/iMap_Community/MapServer), and is kept in `map-source/seattle.geojson` with the rest. `map-source/seattle-water.json` holds the census water areas that shape the land around Seattle.
+The three Edinburgh files load after the others and add to their lists. Outlines are the City of Edinburgh Council's Natural Neighbourhoods, and figures are from Scotland's Census 2022 (National Records of Scotland), both under the Open Government Licence v3.0. A renter is any home that is not owned. There is no walkability or income line, because the US sources do not cover Scotland.
+
+## White Center
+
+White Center is in unincorporated King County, not Seattle. Its outline is the census designated place, from the [Census Bureau's map server](https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/5), and is kept in `map-source/seattle.geojson` with the rest. `map-source/seattle-water.json` holds the census water areas that shape the land around Seattle.
 
 ## Where the figures come from
 
-All renter figures are from the American Community Survey, in different years: Seattle 2020 to 2024 (Southcenter 2019 to 2023), San Francisco 2012 to 2016, Portland 2017 to 2021. Walkability is the EPA National Walkability Index from 2021, on a scale of 1 to 20. The footer of the page links to each source.
+All renter figures are from the American Community Survey, in different years: Seattle 2020 to 2024 (White Center 2019 to 2023), San Francisco 2012 to 2016, Portland 2017 to 2021. Walkability is the EPA National Walkability Index from 2021, on a scale of 1 to 20. The footer of the page links to each source.

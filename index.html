@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Seattle, San Francisco and Portland neighborhoods</title>
-<meta name="claude:search" content="A website that matches 46 Seattle neighborhoods with the San Francisco and Portland places most like them. Set a base city and pick a neighborhood to see its matches, population, race and ethnicity, income, renters and walkability, open one for third places, pros and cons, share its link, see which have a Trader Joe’s, find it on three maps shaded by renters, population or income, then search, filter and sort them all as bars in accordions grouped by part of the city. Shadcn cards under a photo-like skyline picture that turns to night in dark mode. Also a city comparison or relocation guide.">
+<title>Seattle, San Francisco, Portland and Edinburgh neighborhoods</title>
+<meta name="claude:search" content="A website that matches 46 Seattle neighborhoods with the San Francisco, Portland and Edinburgh places most like them. Set a base city and pick a neighborhood to see its matches, population, race and ethnicity, renters, income and walkability, open one for third places, bars, buses, pros and cons, share its link, find it on four maps shaded by renters, population or income, then search, filter and sort them all as bars in accordions grouped by part of the city. Shadcn cards under a photo-like skyline picture that turns to night in dark mode. Also a city comparison or relocation guide.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>
 // Runs before the page draws: the visitor's saved light or dark pick, which skyline to load, and the city it opens on.
@@ -13,7 +13,7 @@ const THEME={
   dark(){const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches},
   scenes(both){for(const i of document.querySelectorAll('.scene'))if(!i.src&&(both||i.matches(this.dark()?'.night':'.day')))i.src=i.dataset.src},
   // The saved base city, or else the city a shared link is about
-  city(){let c;try{c=localStorage.getItem('base')}catch{}return /^(sea|sf|pdx)$/.test(c)?c:/^#(sf|pdx)-/.exec(location.hash)?.[1]??'sea'}
+  city(){let c;try{c=localStorage.getItem('base')}catch{}return /^(sea|sf|pdx|edi)$/.test(c)?c:/^#(sf|pdx|edi)-/.exec(location.hash)?.[1]??'sea'}
 };
 try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=THEME.pick=t}catch{}
 addEventListener('load',()=>THEME.scenes(true));
@@ -29,9 +29,9 @@ addEventListener('load',()=>THEME.scenes(true));
 /* Darker than stock: field outlines and the focus ring keep at least 3 to 1 contrast with what is behind them */
 --input:light-dark(oklch(.62 0 0),oklch(.53 0 0));--ring:light-dark(oklch(.44 0 0),oklch(.8 0 0));
 --header:light-dark(oklch(1 0 0),oklch(.145 0 0));--tab:light-dark(oklch(1 0 0),oklch(1 0 0/12%));--tick:light-dark(#00000024,#ffffff2e);
---sea:#009689;--sf:#f54900;--pdx:#7f56d9;--sea-pill:#00857a;--sf-pill:#d63f00;--pdx-pill:var(--pdx); /* pills go a little deeper so white text reads at 4.5 to 1 */
+--sea:#009689;--sf:#f54900;--pdx:#7f56d9;--edi:#b5179e;--sea-pill:#00857a;--sf-pill:#d63f00;--pdx-pill:var(--pdx);--edi-pill:var(--edi); /* pills go a little deeper so white text reads at 4.5 to 1 */
 
---radius:.625rem;
+--radius:24px;
 --ease:cubic-bezier(.3,.7,.2,1);--gap-section:var(--space-7);
 /* Space: the seven steps for gaps and padding. The few other values line something up, such as text beside an icon */
 --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;
@@ -41,8 +41,8 @@ addEventListener('load',()=>THEME.scenes(true));
 --text-xs:13px;--text-sm:14px;--text-base:16px;--text-lg:18px;--text-xl:22px;--text-2xl:28px;--text-3xl:40px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 /* A city's color, and the paler version for second matches */
-.sea,.sea2{--c:var(--sea);--pill:var(--sea-pill)}.sf,.sf2{--c:var(--sf);--pill:var(--sf-pill)}.pdx,.pdx2{--c:var(--pdx);--pill:var(--pdx-pill)}
-.sea2,.sf2,.pdx2{--fill:color-mix(in oklab,var(--c) 45%,var(--card))}
+.sea,.sea2{--c:var(--sea);--pill:var(--sea-pill)}.sf,.sf2{--c:var(--sf);--pill:var(--sf-pill)}.pdx,.pdx2{--c:var(--pdx);--pill:var(--pdx-pill)}.edi,.edi2{--c:var(--edi);--pill:var(--edi-pill)}
+.sea2,.sf2,.pdx2,.edi2{--fill:color-mix(in oklab,var(--c) 45%,var(--card))}
 
 /* Base */
 *{box-sizing:border-box;min-width:0}
@@ -78,9 +78,9 @@ main>section+section{transition:padding-top .3s var(--ease)}section:has(>.part:i
 .x:hover,nav a:hover{color:var(--foreground)}
 .x:hover,nav a:hover,.btn.outline:hover,.whole:hover,#links a:hover,#opts button:is(:hover,[aria-current=true]){background:var(--muted)}
 .group summary:hover h3,.row button:hover,.map button:hover,.to:hover{text-decoration:underline;text-underline-offset:4px}
-.badge{display:inline-flex;align-items:center;height:24px;padding:0 var(--space-2);border-radius:99px;background:var(--pill);color:#fff;font-size:var(--text-xs);font-weight:500}
-.search{position:relative;flex:1 1 100%}.search svg{position:absolute;left:12px;top:50%;margin-top:-8px;color:var(--muted-foreground);pointer-events:none}
-.search input,#byhand input{width:100%;height:var(--control);padding:0 var(--space-3);border:1px solid var(--input);border-radius:var(--radius);background:var(--card);font-size:var(--text-base)}.search input{padding-left:36px}
+.badge{display:inline-flex;align-items:center;height:24px;padding:0 var(--space-2);border-radius:var(--radius);background:var(--pill);color:#fff;font-size:var(--text-xs);font-weight:500}
+.search{position:relative;flex:1 1 100%}.search svg{position:absolute;left:var(--space-4);top:50%;margin-top:-8px;color:var(--muted-foreground);pointer-events:none}
+.search input,#byhand input{width:100%;height:var(--control);padding:0 var(--space-3);border:1px solid var(--input);border-radius:var(--radius);background:var(--card);font-size:var(--text-base)}.search input{padding-left:40px}
 .search input::placeholder{color:var(--muted-foreground);opacity:1;font-size:var(--text-sm)}
 .tabs{display:inline-flex;height:var(--control);padding:3px;border-radius:var(--radius);background:var(--muted)}
 .tabs button{position:relative;border:1px solid transparent;padding:0 var(--space-3);border-radius:var(--radius);font-size:var(--text-sm);font-weight:500;color:var(--muted-foreground);white-space:nowrap;flex:1 0 auto}
@@ -89,13 +89,13 @@ main>section+section{transition:padding-top .3s var(--ease)}section:has(>.part:i
 .tabs button[aria-pressed=true]{background:var(--tab);color:var(--foreground);box-shadow:0 1px 2px #0000001a}
 /* Every dropdown, and the button that opens the list of neighborhoods, is the same box. A label, if any, sits above it */
 .drop{position:relative;display:none;width:100%;border-radius:var(--radius)}.drop>span{display:block;margin-bottom:var(--space-2);font-size:var(--text-sm);color:var(--muted-foreground)}
-.drop button,#pick{width:100%;height:var(--control);margin:0;padding:0 36px 0 12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font:inherit;font-size:var(--text-sm);font-weight:500;line-height:1.2;text-align:left;text-overflow:ellipsis}
-:is(.drop button,#pick){display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);padding-right:12px}.drop button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pick{width:220px}
+.drop button,#pick{width:100%;height:var(--control);margin:0;padding:0 var(--space-4);border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font:inherit;font-size:var(--text-sm);font-weight:500;line-height:1.2;text-align:left;text-overflow:ellipsis}
+:is(.drop button,#pick){display:flex;align-items:center;justify-content:space-between;gap:var(--space-2)}.drop button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pick{width:220px}
 :is(.drop button,#pick) svg{flex:none;color:var(--muted-foreground)}:is(.drop button,#pick):hover{background:var(--muted)}
 /* The open menu. As a popover it sits above everything, panels too; the script places it under its button */
 .opts{position:fixed;inset:auto;margin:0;padding:var(--space-1);border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--foreground);list-style:none;overflow:auto;overscroll-behavior:contain;box-shadow:0 8px 24px #0000002e}
 .opts:popover-open{animation:drop .12s ease-out}@keyframes drop{from{opacity:0;transform:translateY(-4px)}}
-.opts li{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);min-height:var(--control-sm);padding:0 var(--space-2);border-radius:var(--radius);font-size:var(--text-sm);cursor:pointer;user-select:none;-webkit-user-select:none}
+.opts li{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);min-height:var(--control-sm);padding:0 var(--space-3);border-radius:var(--radius);font-size:var(--text-sm);cursor:pointer;user-select:none;-webkit-user-select:none}
 .opts li.at{background:var(--muted)}.opts li[aria-selected=true]{font-weight:500}.opts .i{flex:none;visibility:hidden}.opts [aria-selected=true] .i{visibility:visible}
 .bar .tabs{display:none}.bar .drop{display:block;width:176px} /* the base city is a menu at every size, with no label */
 /* Names stay on one line and end in … when they run out of room */
@@ -105,13 +105,13 @@ main>section+section{transition:padding-top .3s var(--ease)}section:has(>.part:i
 .rent{display:flex;justify-content:space-between;align-items:baseline;margin-top:var(--space-4)}
 .rent.walk{margin-top:var(--space-3)}.rent.walk+.prog{--c:color-mix(in oklab,var(--muted-foreground) 75%,var(--card));--fill:color-mix(in oklab,var(--c) 45%,var(--card))}.rent b{color:var(--foreground);font-size:var(--text-base);font-weight:600}
 [data-n]{font-variant-numeric:tabular-nums}
-.prog{display:block;height:14px;margin-top:var(--space-2);border-radius:99px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--border);background:linear-gradient(90deg,transparent calc(25% - 1px),var(--tick) 0 25%,transparent 0 calc(50% - 1px),var(--tick) 0 50%,transparent 0 calc(75% - 1px),var(--tick) 0 75%,transparent 0) var(--muted)}
-.prog i{display:block;height:100%;border-radius:99px;box-shadow:inset 0 1px 0 #ffffff52,inset 0 -1px 0 #0000001f,1px 0 0 1px var(--card);background:linear-gradient(90deg,color-mix(in oklab,var(--c) 76%,#000),var(--c) 70%)}
-:is(.sea2,.sf2,.pdx2) .prog i{background:repeating-linear-gradient(135deg,var(--fill) 0 5px,color-mix(in oklab,var(--fill) 62%,var(--card)) 5px 10px)}
+.prog{display:block;height:14px;margin-top:var(--space-2);border-radius:var(--radius);overflow:hidden;box-shadow:inset 0 0 0 1px var(--border);background:linear-gradient(90deg,transparent calc(25% - 1px),var(--tick) 0 25%,transparent 0 calc(50% - 1px),var(--tick) 0 50%,transparent 0 calc(75% - 1px),var(--tick) 0 75%,transparent 0) var(--muted)}
+.prog i{display:block;height:100%;border-radius:var(--radius);box-shadow:inset 0 1px 0 #ffffff52,inset 0 -1px 0 #0000001f,1px 0 0 1px var(--card);background:linear-gradient(90deg,color-mix(in oklab,var(--c) 76%,#000),var(--c) 70%)}
+:is(.sea2,.sf2,.pdx2,.edi2) .prog i{background:repeating-linear-gradient(135deg,var(--fill) 0 5px,color-mix(in oklab,var(--fill) 62%,var(--card)) 5px 10px)}
 /* Loading placeholders: real markup that the script replaces once the data files are in */
 .sk,.scene:not(.ok),.tabs:empty{background:linear-gradient(100deg,transparent 35%,light-dark(#ffffffb3,#ffffff14) 50%,transparent 65%) 0 0/250% 100% var(--muted);animation:shine 1.5s linear infinite}
 @keyframes shine{from{background-position:125% 0}to{background-position:-25% 0}}
-.sk{display:block;border-radius:var(--radius);height:16px;width:var(--w,100%)}.sk.pill{height:26px;border-radius:99px}.sk.big{height:28px}.side .sk+.sk{margin-top:var(--space-3)}
+.sk{display:block;border-radius:var(--radius);height:16px;width:var(--w,100%)}.sk.pill{height:26px;border-radius:var(--radius)}.sk.big{height:28px}.side .sk+.sk{margin-top:var(--space-3)}
 .sk.mapbox{aspect-ratio:400/480;height:auto;border-radius:0}.tabs:empty{width:300px;max-width:100%}
 #list .sk,.idx .sk{border-radius:var(--radius)}#list .sk{height:56px}#list .sk.tall{height:150px}#list .sk+.sk{margin-top:var(--space-3)}.idx .sk{height:72px}
 .match[aria-hidden] .side{min-height:404px}
@@ -120,9 +120,9 @@ main>section+section{transition:padding-top .3s var(--ease)}section:has(>.part:i
 header{position:sticky;top:0;z-index:5;background:color-mix(in oklab,var(--header) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
 nav{display:flex;align-items:center;gap:var(--space-1);height:56px}
 nav a{display:flex;align-items:center;gap:var(--space-2);height:var(--control-sm);padding-inline:var(--space-3);border-radius:var(--radius);color:var(--muted-foreground);text-decoration:none;font-size:var(--text-sm);font-weight:500;white-space:nowrap}
-nav a:first-child{margin:0 auto 0 -12px;color:var(--foreground);font-weight:600}
+nav a:first-child{margin:0 auto 0 -12px;color:var(--foreground);font-weight:600}nav .short{display:none}
 #theme,#burger{color:var(--foreground)}#theme{margin:0 -10px 0 var(--space-1)}#burger{display:none;margin-right:-12px}#burger .i,#up .i{width:20px;height:20px}
-:is(#menu,#filters,#big) .top{padding-block:var(--space-1)}:is(#menu,#filters,#big) .top>div{margin:0}
+:is(#menu,#filters,#big) .top{padding-bottom:var(--bar)}:is(#menu,#filters,#big) .top>div{margin:0}
 #links{flex:1;padding:var(--space-2) var(--space-1);overflow-y:auto}#links a{display:flex;align-items:center;min-height:var(--control);padding-inline:var(--space-3);border-radius:var(--radius);color:var(--foreground);text-decoration:none;font-size:var(--text-lg);font-weight:500}
 .lead{padding-top:clamp(var(--space-6),5vw,var(--space-7))}.lead p{margin-top:var(--space-3);text-wrap:pretty;font-size:var(--text-lg)}
 
@@ -130,7 +130,7 @@ nav a:first-child{margin:0 auto 0 -12px;color:var(--foreground);font-weight:600}
 #match{padding-top:var(--space-6)}
 .scene{display:block;width:100%;height:auto;aspect-ratio:1920/380;min-height:200px;object-fit:cover;object-position:50% 75%;transition:object-position .6s var(--ease)}
 /* Where the picture is cropped, on phones, it slides to the chosen city */
-[data-at=sea] .scene{object-position:1% 75%}[data-at=sf] .scene{object-position:87.7% 75%}[data-at=pdx] .scene{object-position:44% 75%}
+[data-at=sea] .scene{object-position:.7% 75%}[data-at=sf] .scene{object-position:58.4% 75%}[data-at=pdx] .scene{object-position:29.3% 75%}[data-at=edi] .scene{object-position:100% 75%}
 /* Day picture in light mode, night picture in dark mode */
 .night,:root[data-theme=dark] .day{display:none}:root[data-theme=dark] .night{display:block}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .day{display:none}:root:not([data-theme=light]) .night{display:block}}
@@ -138,7 +138,7 @@ nav a:first-child{margin:0 auto 0 -12px;color:var(--foreground);font-weight:600}
 .hero{position:relative;overflow:hidden}.bar{position:absolute;inset:auto 0 0;display:flex;flex-wrap:wrap;gap:var(--space-3);padding:var(--space-4)}
 .bar>*{box-shadow:0 2px 12px #0000004d}.bar .tabs button:focus-visible{outline-offset:-2px}
 #pick:focus-visible,.bar .drop button:focus-visible{outline-color:#fff;box-shadow:0 0 0 6px #000}
-.match{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1px}
+.match{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px}
 .side{box-shadow:0 0 0 1px var(--border);padding:var(--space-5)}
 .side dl{display:grid;gap:var(--space-4);margin-top:var(--space-5)}.side dt{margin-bottom:var(--space-2);font-size:var(--text-lg);font-weight:600;line-height:1.15;letter-spacing:-.01em;color:var(--foreground)}
 .second{margin-top:var(--space-5);padding-top:var(--space-4);border-top:1px solid var(--border)}.second .name{margin-top:var(--space-1);font-size:var(--text-xl)}.second .rent{margin-top:var(--space-2)}
@@ -148,12 +148,12 @@ nav a:first-child{margin:0 auto 0 -12px;color:var(--foreground);font-weight:600}
 /* Maps */
 #maps{padding-top:var(--space-6)}#maps .sub{max-width:none}
 .tone{margin-top:var(--space-4)}
-.maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4);margin-top:var(--space-5)}
+.maps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-4);margin-top:var(--space-5)}
 .map{position:relative;margin:0;display:flex;flex-direction:column}
 :is(.map,#big) figcaption{order:1;display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2);min-height:72px;padding:var(--space-3) var(--space-4);border-top:1px solid var(--border)}
 :is(.map,#big) figcaption div{display:flex;flex-wrap:wrap;gap:0 var(--space-4);font-size:var(--text-sm)}
 :is(.map,#big) figcaption button{display:flex;gap:var(--space-2);max-width:100%;padding:var(--space-1) 0;text-align:left;font-weight:500}:is(.map,#big) em{flex:none;font-weight:400}
-.city-map,#frame{--water:light-dark(#dbe9f1,#13242e);--ground:light-dark(#ececec,#1f1f1f);--area:light-dark(#fafafa,#2c2c2c);--edge:light-dark(#d2d2d2,#444);}
+.city-map,#big{--water:light-dark(#dbe9f1,#13242e);--ground:light-dark(#ececec,#1f1f1f);--area:light-dark(#fafafa,#2c2c2c);--edge:light-dark(#d2d2d2,#444);}
 .city-map{display:block;width:100%;background:var(--water)}
 .city-map.pdx{background:var(--ground)}.land{fill:var(--ground)}.water{fill:var(--water)}.rest{fill:var(--area);stroke:var(--edge);stroke-width:.7}
 .river{fill:none;stroke:light-dark(#b9d5e4,#23485b);stroke-width:4.5;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
@@ -167,31 +167,38 @@ nav a:first-child{margin:0 auto 0 -12px;color:var(--foreground);font-weight:600}
 /* The city sits in the corner of its map, level with the expand icon */
 .map>:is(.badge,.pill){position:absolute;z-index:1;top:calc(var(--space-2) + (var(--control-sm) - 24px)/2);left:var(--space-4);pointer-events:none}
 .map .x{position:absolute;top:var(--space-2);right:var(--space-2);color:var(--foreground)}.map .x:hover{background:light-dark(#0000000f,#ffffff1f)}#zoom .x:hover{background:var(--muted)}
-#big{inset:8px;width:auto;max-width:none}#bigbody{flex:1;min-height:0;display:flex}
-#frame{position:relative;flex:1;min-width:0;min-height:0;background:var(--water)}.pdx #frame{background:var(--ground)}#stage{position:absolute;inset:0;display:flex;overflow:auto}#stage .city-map{flex:none;margin:auto}#stage .city-map.sea{overflow:visible}#stage.far{cursor:grab}#stage.drag,#stage.drag .spot{cursor:grabbing}
+#big{inset:8px;width:auto;max-width:none}#big::backdrop{animation:dim .42s}#big.going::backdrop{opacity:0;transition:opacity .32s}@keyframes dim{from{opacity:0}}
+/* While the map travels between its card and the panel, nothing may crop it. The script sets what shows */
+#big.flying,#big.flying :is(#frame,#stage){overflow:visible}#big.flying #frame{z-index:1}#big.flying{background:var(--water)}#big.flying.pdx{background:var(--ground)}#big.flying :is(.top,#beside){background:var(--card)}#big.flying #stage{pointer-events:none}
+#bigbody{flex:1;min-height:0;display:flex}
+#frame{position:relative;flex:1;min-width:0;min-height:0;background:var(--water)}.pdx #frame{background:var(--ground)}#stage{position:absolute;inset:0;display:flex;overflow:auto}#stage .city-map{flex:none;margin:auto}#stage .city-map:is(.sea,.edi){overflow:visible}#stage.far{cursor:grab}#stage.drag,#stage.drag .spot{cursor:grabbing}
 #zoom{position:absolute;right:var(--space-4);bottom:var(--space-4);display:flex;flex-direction:column;gap:var(--space-2)}#zoom .x{background:var(--card);border:1px solid var(--border);color:var(--foreground)}#zoom .x:disabled{color:var(--muted-foreground);cursor:default;opacity:.6}
-#beside{flex:none;width:340px;padding:var(--space-4);overflow-y:auto;border-left:1px solid var(--border)}#beside figcaption{min-height:0;padding:var(--space-4) 0;border:0}#beside .tone{margin-top:var(--space-4)}#beside .tabs{width:100%}#beside .tabs button{padding-inline:var(--space-1)}#big .scales{display:none}#stage circle.spot{r:calc(9px*var(--k));stroke-width:calc(2px*var(--k))}#stage circle.ring{r:calc(10px*var(--k))}
+#beside{flex:none;width:clamp(340px,30vw,400px);padding:var(--space-4);overflow-y:auto;border-left:1px solid var(--border)}#beside .tone{margin-top:var(--space-4)}#beside .tabs{width:100%}#beside .tabs button{padding-inline:var(--space-1)}#big .scales{display:none}
+#brief section{padding-top:var(--space-6)}#beside>h3,#brief :is(h3,dt){margin-bottom:var(--space-3);font-size:var(--text-lg);font-weight:600;line-height:1.15;letter-spacing:-.01em;color:var(--foreground)}#brief dl{display:grid;gap:var(--space-6);margin-top:var(--space-6)}#brief dd,#brief .like{line-height:1.45}
+#brief .nm{flex-wrap:wrap;margin-bottom:var(--space-4)}#brief .nm h3{margin:0}#brief .rent:first-of-type{margin-top:0}#brief .like li{display:flex;align-items:baseline;gap:var(--space-2)}#brief .like li+li{margin-top:var(--space-2)}#brief .like .badge{flex:none}
+.rank{margin:0;padding:0;list-style:none}.rank li{display:flex;align-items:center;gap:var(--space-3);padding-block:var(--space-2)}.rank li+li{border-top:1px solid var(--border)}.rank .to{flex:1;min-width:0}.rank b{font-weight:600;font-variant-numeric:tabular-nums}.rank i{flex:none;width:12px;height:12px;border-radius:var(--radius);background:color-mix(in oklab,var(--c) var(--r),var(--card));box-shadow:0 0 0 1px var(--border)}.rank+p{margin-top:var(--space-2);font-size:var(--text-sm);color:var(--muted-foreground)}
+#stage circle.spot{r:calc(9px*var(--k));stroke-width:calc(2px*var(--k))}#stage circle.ring{r:calc(10px*var(--k))}
 .label{font-size:calc(11px*var(--k,1));font-weight:500;fill:var(--foreground);stroke:var(--card);stroke-opacity:.8;stroke-width:calc(2.5px*var(--k,1));paint-order:stroke;stroke-linejoin:round;text-anchor:middle;pointer-events:none}
 .mkey{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5);margin-top:var(--space-3)}.mkey span{display:flex;align-items:center;gap:var(--space-2)}
-.mkey i{width:72px;height:10px;border-radius:9px;background:linear-gradient(90deg,color-mix(in oklab,var(--muted-foreground) 20%,var(--card)),var(--muted-foreground))}.mkey b{width:14px;height:12px;border:1.5px dashed var(--muted-foreground);border-radius:3px}.mkey u{width:10px;height:10px;border-radius:9px;background:var(--muted-foreground)}
+.mkey i{width:72px;height:10px;border-radius:var(--radius);background:linear-gradient(90deg,color-mix(in oklab,var(--muted-foreground) 20%,var(--card)),var(--muted-foreground))}.mkey b{width:14px;height:12px;border:1.5px dashed var(--muted-foreground);border-radius:var(--radius)}.mkey u{width:10px;height:10px;border-radius:var(--radius);background:var(--muted-foreground)}
 
 /* List */
 .tools{display:flex;flex-wrap:wrap;gap:var(--space-3);margin:var(--space-5) 0 var(--space-3);align-items:center}
-#filter{display:none}#active{min-width:20px;padding:0 var(--space-1);border-radius:99px;background:var(--primary);color:var(--primary-foreground);font-size:var(--text-xs);line-height:20px;text-align:center}#active:empty{display:none}
+#filter{display:none}#active{min-width:20px;padding:0 var(--space-1);border-radius:var(--radius);background:var(--primary);color:var(--primary-foreground);font-size:var(--text-xs);line-height:20px;text-align:center}#active:empty{display:none}
 #fields{flex:1;display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-4);overflow-y:auto}
 .foot{display:flex;gap:var(--space-3);padding:var(--space-4) var(--space-4) max(var(--space-4),env(safe-area-inset-bottom));border-top:1px solid var(--border)}#apply{flex:1}
 .meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2) var(--space-4)}
-.legend{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-5)}.key{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-4)}.key span{display:flex;align-items:center;gap:var(--space-2)}.key span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-5)}.key{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-4)}.key span{display:flex;align-items:center;gap:var(--space-2)}.key span::before{content:"";width:10px;height:10px;border-radius:var(--radius);background:var(--c)}
 .group{margin-top:var(--space-3)}
 .group summary{display:flex;align-items:center;gap:var(--space-2);min-height:60px;padding:var(--space-3) var(--space-5);cursor:pointer;list-style:none;border-radius:var(--radius)}
 .group summary::-webkit-details-marker{display:none}.group summary:focus-visible{outline-offset:-3px}
-.group h3{font-size:var(--text-lg)}.group summary span{min-width:24px;padding:0 var(--space-2);line-height:24px;border-radius:99px;background:var(--muted);font-size:var(--text-xs);font-weight:500;text-align:center}
+.group h3{font-size:var(--text-lg)}.group summary span{min-width:24px;padding:0 var(--space-2);line-height:24px;border-radius:var(--radius);background:var(--muted);font-size:var(--text-xs);font-weight:500;text-align:center}
 .group summary svg{margin-left:-2px;color:var(--muted-foreground);transition:transform .28s var(--ease)}.group[open]:not(.shut) summary svg{transform:rotate(90deg)}
 .pair{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:var(--space-2) var(--space-6);padding:var(--space-4) var(--space-5);border-top:1px solid var(--border)}
 .pair p:first-child{font-weight:500;padding-top:2px}.pair small{display:block;font-size:var(--text-xs);margin-top:var(--space-1)}
 .row{display:grid;grid-template-columns:minmax(0,280px) 52px 52px 20px minmax(0,1fr);gap:0 var(--space-4);align-items:end}
 .row button{padding:var(--space-1) 0;text-align:left;line-height:1.3;border-radius:var(--radius)}
-.row.base button{font-weight:600}.row:is(.sea2,.sf2,.pdx2) button{color:var(--muted-foreground)}
+.row.base button{font-weight:600}.row:is(.sea2,.sf2,.pdx2,.edi2) button{color:var(--muted-foreground)}
 .track{display:flex;align-items:center;gap:var(--space-3)}.track .prog{flex:1;margin:0}.track>[data-n]{width:38px;text-align:right;font-weight:600;font-size:var(--text-sm)}
 /* The first row of a match carries the icons, above its values, as headings for the rows below */
 .ppl{display:flex;flex-direction:column;align-items:flex-end;gap:var(--space-1);font-size:var(--text-sm);line-height:var(--line);font-weight:600;white-space:nowrap}.ppl .i{width:16px;height:16px;color:var(--muted-foreground)}.row:not(.base) .ppl .i{display:none}
@@ -205,30 +212,34 @@ nav a:first-child{margin:0 auto 0 -12px;color:var(--foreground);font-weight:600}
 .fig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4);margin-top:var(--space-3)}
 .fig li{padding:var(--space-5)}.fig b{display:block;font-size:var(--text-3xl);font-weight:600;letter-spacing:-.03em;line-height:1.1;margin-bottom:var(--space-2)}
 .idx{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:var(--space-3);margin-top:var(--space-5)}
-.idx>.card{display:flex;flex-direction:column;text-align:left;padding:var(--space-3);font-size:var(--text-sm);line-height:1.4}.idx>.card>*{width:100%}.idx b{letter-spacing:-.01em;font-size:var(--text-base);font-weight:600}
+.idx>.card{display:flex;flex-direction:column;text-align:left;padding:var(--space-3) var(--space-4);font-size:var(--text-sm);line-height:1.4}.idx>.card>*{width:100%}.idx b{letter-spacing:-.01em;font-size:var(--text-base);font-weight:600}
 footer{padding-block:var(--gap-section) var(--space-7);transition:padding-top .3s var(--ease)}main:has(>section:last-child>.part:is(.shut,:not([open])))+footer{padding-top:var(--space-5)}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);margin-top:var(--space-4)}.cards li{padding:var(--space-5)}
 footer h3{margin-bottom:var(--space-2)}
 footer p a{color:var(--foreground);text-underline-offset:3px}
-#up{position:fixed;right:24px;bottom:24px;z-index:4;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#000;color:#fff;box-shadow:0 0 0 1px light-dark(transparent,#ffffff52),0 6px 20px #00000047;transition:opacity .2s,transform .2s,visibility .2s}
+#up{position:fixed;right:24px;bottom:24px;z-index:4;display:grid;place-items:center;width:44px;height:44px;border-radius:var(--radius);background:#000;color:#fff;box-shadow:0 0 0 1px light-dark(transparent,#ffffff52),0 6px 20px #00000047;transition:opacity .2s,transform .2s,visibility .2s}
 #up:hover{background:#262626}#up:not(.on){opacity:0;visibility:hidden;transform:translateY(8px)}
 
 /* Panels: a third of the screen for choosing, half for reading */
 dialog{position:fixed;inset:8px 8px 8px auto;width:max(33vw,320px);max-width:calc(100vw - 16px);height:auto;max-height:none;margin:0;border:0;border-radius:var(--radius);padding:0;background:var(--card);color:var(--foreground);box-shadow:0 0 0 1px var(--ring-card),0 20px 40px #0003}
 dialog::backdrop{background:#0006}
-dialog[open]{display:flex;flex-direction:column}
-.top{padding:var(--space-4);border-bottom:1px solid var(--border)}.top>div:first-child{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-3)}.top .x{margin-right:max(-16px,calc(4px - var(--control-sm)/2))} /* the drawn X, not its button, meets the edge of the search box */
+dialog{flex-direction:column}dialog[open]{display:flex}
+/* Every panel has the same header row: --bar above and below its buttons */
+dialog{--bar:var(--space-3)}.top{padding:var(--bar) var(--space-4) var(--space-4);border-bottom:1px solid var(--border)}.top>div:first-child{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-3)}.top .x{margin-right:max(-16px,calc(4px - var(--control-sm)/2))} /* the drawn X, not its button, meets the edge of the search box */
 .top h2{font-size:var(--text-lg);letter-spacing:-.01em}
 #opts{overflow-y:auto;padding:var(--space-1) var(--space-2) var(--space-4);flex:1}
-#opts h3{font-size:var(--text-lg);padding:var(--space-6) var(--space-2) var(--space-2)}#opts h3:first-child{padding-top:var(--space-3)}
-#opts button{display:flex;justify-content:space-between;align-items:center;gap:var(--space-2);width:100%;min-height:var(--control-sm);text-align:left;border-radius:var(--radius);padding:var(--space-1) var(--space-2)}#opts button[aria-current=true]{font-weight:600}
+#opts h3{font-size:var(--text-lg);padding:var(--space-6) var(--space-3) var(--space-2)}#opts h3:first-child{padding-top:var(--space-3)}
+#opts button{display:flex;justify-content:space-between;align-items:center;gap:var(--space-2);width:100%;min-height:var(--control-sm);text-align:left;border-radius:var(--radius);padding:var(--space-1) var(--space-3)}#opts button[aria-current=true]{font-weight:600}
 #opts p{padding:var(--space-6) var(--space-2);text-align:center;font-size:var(--text-sm);color:var(--muted-foreground)}
 #detail{width:50vw;max-width:none;box-shadow:0 0 0 1px var(--ring-card),-12px 0 48px #0000004d,0 24px 64px #00000040}
-#detail::backdrop{background:#0003}
-#detail[open]{animation:in .22s ease-out}@keyframes in{from{transform:translateX(32px);opacity:0}}
-.dbar{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-3) var(--space-4) var(--space-3) clamp(var(--space-4),3vw,var(--space-6));border-bottom:1px solid var(--border)}
+/* The neighborhood panel and the picker slide in from the right edge and back out, however they are closed. The extra 72px takes the shadow off screen too */
+.slides{--off:translateX(calc(100% + 72px));--dim:#0006;z-index:10;transform:var(--off);pointer-events:none;transition:transform .26s cubic-bezier(.5,0,.8,.4),display .26s allow-discrete,overlay .26s allow-discrete}
+.slides[open]{transform:none;pointer-events:auto;transition:transform .38s var(--ease),display .38s allow-discrete,overlay .38s allow-discrete}
+.slides::backdrop{background:#0000;transition:background-color .26s,display .26s allow-discrete,overlay .26s allow-discrete}.slides[open]::backdrop{background:var(--dim)}#detail{--dim:#0003}
+@starting-style{.slides[open]{transform:var(--off)}.slides[open]::backdrop{background:#0000}}
+.dbar{display:flex;align-items:center;gap:var(--space-2);padding:var(--bar) var(--space-4) var(--bar) clamp(var(--space-4),3vw,var(--space-6));border-bottom:1px solid var(--border)}
 .dhead{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3)}#dwhere{display:flex;align-items:center;gap:var(--space-2);white-space:nowrap}
-.dbar .name{margin:0;padding-top:.09em;font-size:var(--text-xl);line-height:1.15}#dname.full{white-space:normal;overflow-wrap:break-word}
+.dbar .name{margin:0;padding-top:.09em;font-size:var(--text-lg);line-height:1.15;letter-spacing:-.01em}#dname.full{white-space:normal;overflow-wrap:break-word}
 #back{margin-left:-12px}#copied+.x{margin-left:-4px}
 #copy .ok,#copy.did .ln{display:none}#copy.did .ok{display:block}#copied{flex:none;font-size:var(--text-sm);font-weight:500}#copied:empty{display:none}
 #byhand{padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--border);font-size:var(--text-sm)}#byhand input{margin-top:var(--space-2)}
@@ -238,12 +249,12 @@ dialog[open]{display:flex;flex-direction:column}
 .spots{display:grid;gap:var(--space-3)}.spots li{display:flex;gap:var(--space-3);line-height:1.45}.spots .i{flex:none;margin-top:2px;color:var(--muted-foreground)}.spots :is(b,span span){display:block}.spots b{font-weight:600}.spots span span{font-size:var(--text-sm);color:var(--muted-foreground)}:is(.spots+p,.src){margin-top:var(--space-4);max-width:66ch;font-size:var(--text-sm);line-height:1.45;color:var(--muted-foreground)}.spots+p a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .race{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--space-4) var(--space-5);--r0:light-dark(#a3a3a3,#737373);--r1:light-dark(#257de0,#338ced);--r2:light-dark(#ee7fac,#e24d8b);--r3:light-dark(#008a17,#0aac23);--r4:light-dark(#6a4ce2,#9887ef);--r5:light-dark(#f47230,#e76624);--r6:light-dark(#00b894,#00a888);--r7:light-dark(#f2a600,#d28e05);--r8:light-dark(#ec4647,#eb6263)}
 .race .r0{--c:var(--r0)}.race .r1{--c:var(--r1)}.race .r2{--c:var(--r2)}.race .r3{--c:var(--r3)}.race .r4{--c:var(--r4)}.race .r5{--c:var(--r5)}.race .r6{--c:var(--r6)}.race .r7{--c:var(--r7)}.race .r8{--c:var(--r8)}
-.donut{position:relative;flex:none;width:216px}.donut svg{display:block;overflow:visible}.donut circle{fill:none}.groove{stroke:var(--muted);stroke-width:34}.rim{stroke:var(--border)}.race stop{stop-color:var(--c)}.race linearGradient stop:first-child{stop-color:color-mix(in oklab,var(--c) 88%,#000)}
+.donut{position:relative;flex:none;width:216px}.donut svg{display:block;overflow:visible}.donut circle{fill:none}.race stop{stop-color:var(--c)}.race linearGradient stop:first-child{stop-color:color-mix(in oklab,var(--c) 88%,#000)}
 .donut [data-i]{transform-origin:100px 100px;transition:opacity .2s,transform .25s var(--ease)}.donut .lit{transform:scale(1.035)}.sweep{stroke:#fff;stroke-width:44;stroke-dasharray:100 100}.wait .sweep{stroke-dasharray:0 100}.go .sweep{animation:sweep .9s cubic-bezier(.3,.7,.2,1)}@keyframes sweep{from{stroke-dasharray:0 100}}
 .donut p{position:absolute;inset:22% 16%;display:flex;flex-direction:column;justify-content:center;text-align:center;pointer-events:none}.donut b{font-size:var(--text-xl);line-height:1.2;letter-spacing:-.02em;white-space:nowrap}.donut span{margin:0 var(--space-3);font-size:var(--text-sm);line-height:1.25;color:var(--muted-foreground)}
-.race ul{flex:1 1 240px}.race li{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2);line-height:1.3;transition:opacity .2s,background-color .2s}.race li+li{box-shadow:inset 0 1px 0 var(--border)}.race.on li{box-shadow:none}.race li.lit{border-radius:var(--radius);background:var(--muted)}.race li i{flex:none;width:6px;height:18px;border-radius:99px;background:linear-gradient(color-mix(in oklab,var(--c) 88%,#000),var(--c) 70%)}.race li span{flex:1}.race li b{font-weight:600;font-variant-numeric:tabular-nums}.race.on [data-i]:not(.lit){opacity:.35}
+.race ul{flex:1 1 240px}.race li{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2);line-height:1.3;transition:opacity .2s,background-color .2s}.race li+li{box-shadow:inset 0 1px 0 var(--border)}.race.on li{box-shadow:none}.race li.lit{border-radius:var(--radius);background:var(--muted)}.race li i{flex:none;width:6px;height:18px;border-radius:var(--radius);background:linear-gradient(color-mix(in oklab,var(--c) 88%,#000),var(--c) 70%)}.race li span{flex:1}.race li b{font-weight:600;font-variant-numeric:tabular-nums}.race.on [data-i]:not(.lit){opacity:.35}
 .nm{display:flex;align-items:center;gap:var(--space-2);min-width:0}.nm>:first-child{min-width:0}.nm .name{margin-top:0}.side .nm{margin-top:var(--space-3)}.side .second .nm{margin-top:var(--space-1)}.cart{display:inline-flex;flex:none;position:relative;color:var(--muted-foreground)}.cart::after{content:"";position:absolute;inset:-6px}.cart:hover{color:var(--foreground)}
-#tip{position:fixed;inset:0 auto auto 0;margin:0;border:0;max-width:min(340px,calc(100vw - 16px));padding:var(--space-2) var(--space-3);border-radius:var(--radius);background:var(--foreground);color:var(--background);font-size:var(--text-sm);line-height:1.45;pointer-events:none}#tip b,#tip span{display:block}
+#tip{position:fixed;inset:0 auto auto 0;margin:0;border:0;max-width:min(340px,calc(100vw - 16px));padding:var(--space-3) var(--space-4);border-radius:var(--radius);background:var(--foreground);color:var(--background);font-size:var(--text-sm);line-height:1.45;pointer-events:none}#tip b,#tip span{display:block}
 #dbody .here{margin-top:var(--space-4);border-radius:var(--radius);box-shadow:0 0 0 1px var(--ring-card);aspect-ratio:2/1}
 .say{margin-top:var(--space-5);font-size:var(--text-lg);line-height:1.6;max-width:66ch;text-wrap:pretty}.say+.say{margin-top:var(--space-4)}
 #dbody dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--space-6) var(--space-5);margin-top:var(--space-6)}
@@ -256,28 +267,29 @@ dialog[open]{display:flex;flex-direction:column}
 .notes li{padding:var(--space-2) 0;border-top:1px solid var(--border)}.notes li:first-child{border-top:0}
 
 /* Screen sizes */
-@media(min-width:1280px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.dbar .name{font-size:var(--text-2xl)}}
+@media(min-width:1000px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1100px){.match,.maps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1024px){.dhead{flex-wrap:nowrap}#dwhere{flex:none}}
 @media(min-width:1181px){.pair>:last-child{padding-top:20px}}
 @media(max-width:1180px){.pair{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:800px){.row{--line:22px;grid-template-columns:52px 52px 20px minmax(0,1fr);column-gap:var(--space-3)}.row .nm{grid-column:1/-1}.row{padding-bottom:var(--space-2)}}
-@media(min-width:641px) and (max-width:760px){nav a:first-child span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(min-width:641px) and (max-width:900px){nav a:first-child span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(pointer:coarse),(max-width:640px){:root{--control-sm:44px;--control:44px}.row button{min-height:36px}}
 /* Phones: one column, panels edge to edge, a menu for the links and dropdowns for the toggle groups */
 @media(max-width:640px){
 .in{width:calc(100% - 32px)}
-.maps,.fig,.cards{grid-template-columns:minmax(0,1fr)}
-nav{gap:0}nav a:not(:first-child){display:none}nav a:first-child{margin-left:-8px;padding-inline:var(--space-2) var(--space-1)}nav a:first-child span{overflow:hidden;text-overflow:ellipsis}
+.match,.maps,.fig,.cards{grid-template-columns:minmax(0,1fr)}
+nav{gap:0}nav a:not(:first-child){display:none}nav a:first-child{margin-left:-8px;padding-inline:var(--space-2) var(--space-1)}nav a:first-child span{display:none}nav a:first-child .short{display:block}
 #theme{width:40px;margin:0}#burger{display:grid}#up{right:16px;bottom:16px}
 .scene{height:350px;margin-top:-100px}.bar{gap:var(--space-2);padding:var(--space-3)}#pick{width:100%}.side{padding:var(--space-5) var(--space-4)}.fine,.pair,.group summary{padding-inline:var(--space-4)}.row{padding-bottom:var(--space-2)}
 .match[aria-hidden] .side{min-height:356px}#list .sk.tall{height:364px}
-dialog,#detail,#big{inset:0;width:100vw;max-width:none;height:100dvh;border-radius:0;box-shadow:none}.dbar{padding:var(--space-2) var(--space-1) var(--space-2) var(--space-4)}#dbody{padding:var(--space-4) var(--space-4) var(--space-6)}
+dialog,#detail,#big{inset:0;width:100vw;max-width:none;height:100dvh;border-radius:0;box-shadow:none}dialog{--bar:var(--space-2)}.dbar{padding:var(--bar) var(--space-1) var(--bar) var(--space-4)}#dbody{padding:var(--space-4) var(--space-4) var(--space-6)}
 #bigbody{flex-direction:column}#beside{width:auto;max-height:46%;border-left:0;border-top:1px solid var(--border)}
 .tools .search{flex:1 1 0}.search input{text-overflow:ellipsis}#filter{display:inline-flex}
 .tabs.dropped{display:none}.drop{display:block}.bar .drop{width:100%}:is(.drop button,#pick,.opts li){font-size:var(--text-base)}.opts li{min-height:var(--control)}.tabs{width:100%}.tabs button{padding-inline:var(--space-1)}
 }
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.5s;animation-timing-function:ease-in-out}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.group summary svg,.part>summary svg,main>section+section,footer,.scene,.spot,#up{transition:none}#detail[open],.opts:popover-open,.sk,.scene,.tabs:empty,.go .sweep{animation:none}.donut [data-i]{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.group summary svg,.part>summary svg,main>section+section,footer,.scene,.spot,#up,.slides,.slides[open],.slides::backdrop{transition:none}#big::backdrop{animation:none}.opts:popover-open,.sk,.scene,.tabs:empty,.go .sweep{animation:none}.donut [data-i]{transition:none}}
 </style>
 </head>
 <body id="top">
@@ -312,34 +324,34 @@ dialog,#detail,#big{inset:0;width:100vw;max-width:none;height:100dvh;border-radi
 <symbol id="i-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 19V5"/></symbol>
 </svg>
 <header>
-  <nav class="in" aria-label="Main"><a href="#top"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span>Seattle, San Francisco and Portland</span></a><a href="#maps">Maps</a><a href="#pairs">Matches</a><a href="#renters">Renters</a><a href="#others">Other cities</a><a href="#notes">Notes</a><button class="x" id="theme" type="button"><svg class="i day" aria-hidden="true"><use href="#i-moon"/></svg><svg class="i night" aria-hidden="true"><use href="#i-sun"/></svg></button><button class="x" id="burger" type="button" aria-label="Menu" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button></nav>
+  <nav class="in" aria-label="Main"><a href="#top"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span>Seattle, San Francisco, Portland and Edinburgh</span><span class="short">Neighborhood matches</span></a><a href="#maps">Maps</a><a href="#pairs">Matches</a><a href="#renters">Renters</a><a href="#others">Other cities</a><a href="#notes">Notes</a><button class="x" id="theme" type="button"><svg class="i day" aria-hidden="true"><use href="#i-moon"/></svg><svg class="i night" aria-hidden="true"><use href="#i-sun"/></svg></button><button class="x" id="burger" type="button" aria-label="Menu" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button></nav>
 </header>
 <main class="in">
 <div class="lead">
   <h1>Find your neighborhood</h1>
-  <p>Neighborhoods in Seattle, San Francisco and Portland matched by feel, plus who lives there and how many rent.</p>
+  <p>Neighborhoods in Seattle, San Francisco, Portland and Edinburgh matched by feel, plus who lives there and how many rent.</p>
 </div>
 
 <section id="match" aria-label="Find a match"><div class="card">
   <div class="hero">
   <script>document.getElementById('match').dataset.at=THEME.city()</script>
-  <img onload="this.classList.add('ok')" onerror="this.classList.add('ok')" decoding="sync" class="scene day" data-src="skyline-day.webp" width="1920" height="520" alt="Seattle on the left, with the Space Needle, the downtown towers and Mount Rainier in that order, Portland with Mount Hood and the Hawthorne Bridge in the middle, and San Francisco with Salesforce Tower, the Transamerica Pyramid, Coit Tower and the Golden Gate Bridge on the right, in early golden light.">
-  <img onload="this.classList.add('ok')" onerror="this.classList.add('ok')" decoding="sync" class="scene night" data-src="skyline-night.webp" width="1920" height="520" alt="Seattle on the left, with the Space Needle, the downtown towers and Mount Rainier in that order, Portland with Mount Hood and the Hawthorne Bridge in the middle, and San Francisco with Salesforce Tower, the Transamerica Pyramid, Coit Tower and the Golden Gate Bridge on the right, lit up at night.">
+  <img onload="this.classList.add('ok')" onerror="this.classList.add('ok')" decoding="sync" class="scene day" data-src="skyline-day.webp" width="2626" height="520" alt="Seattle on the left, with the Space Needle, the downtown towers and Mount Rainier in that order, then Portland with Mount Hood and the Hawthorne Bridge, San Francisco with Salesforce Tower, the Transamerica Pyramid, Coit Tower and the Golden Gate Bridge, and Edinburgh on the right with Arthur's Seat, Calton Hill and the castle, in early golden light.">
+  <img onload="this.classList.add('ok')" onerror="this.classList.add('ok')" decoding="sync" class="scene night" data-src="skyline-night.webp" width="2626" height="520" alt="Seattle on the left, with the Space Needle, the downtown towers and Mount Rainier in that order, then Portland with Mount Hood and the Hawthorne Bridge, San Francisco with Salesforce Tower, the Transamerica Pyramid, Coit Tower and the Golden Gate Bridge, and Edinburgh on the right with Arthur's Seat, Calton Hill and the castle, lit up at night.">
   <script>THEME.scenes()</script>
   <div class="bar">
-    <div class="tabs" role="group" aria-label="Base city"><button data-city="sea">Seattle</button><button data-city="sf">San Francisco</button><button data-city="pdx">Portland</button></div>
+    <div class="tabs" role="group" aria-label="Base city"><button data-city="sea">Seattle</button><button data-city="sf">San Francisco</button><button data-city="pdx">Portland</button><button data-city="edi">Edinburgh</button></div>
     <button id="pick" aria-haspopup="dialog">Choose a neighborhood<svg class="i" aria-hidden="true"><use href="#i-down"/></svg></button>
   </div>
   </div>
-  <div id="result" aria-live="polite"><div class="match" aria-hidden="true"><div class="side"><i class="sk pill" style="--w:96px"></i><i class="sk big" style="--w:70%"></i><i class="sk"></i><i class="sk" style="--w:45%"></i><i class="sk" style="--w:85%"></i><i class="sk" style="--w:60%"></i><i class="sk"></i><i class="sk" style="--w:50%"></i><i class="sk" style="--w:75%"></i></div><div class="side"><i class="sk pill" style="--w:96px"></i><i class="sk big" style="--w:70%"></i><i class="sk"></i><i class="sk" style="--w:45%"></i><i class="sk" style="--w:85%"></i><i class="sk" style="--w:60%"></i><i class="sk"></i><i class="sk" style="--w:50%"></i><i class="sk" style="--w:75%"></i></div><div class="side"><i class="sk pill" style="--w:96px"></i><i class="sk big" style="--w:70%"></i><i class="sk"></i><i class="sk" style="--w:45%"></i><i class="sk" style="--w:85%"></i><i class="sk" style="--w:60%"></i><i class="sk"></i><i class="sk" style="--w:50%"></i><i class="sk" style="--w:75%"></i></div></div></div>
+  <div id="result" aria-live="polite"><div class="match" aria-hidden="true"><div class="side"><i class="sk pill" style="--w:96px"></i><i class="sk big" style="--w:70%"></i><i class="sk"></i><i class="sk" style="--w:45%"></i><i class="sk" style="--w:85%"></i><i class="sk" style="--w:60%"></i><i class="sk"></i><i class="sk" style="--w:50%"></i><i class="sk" style="--w:75%"></i></div><div class="side"><i class="sk pill" style="--w:96px"></i><i class="sk big" style="--w:70%"></i><i class="sk"></i><i class="sk" style="--w:45%"></i><i class="sk" style="--w:85%"></i><i class="sk" style="--w:60%"></i><i class="sk"></i><i class="sk" style="--w:50%"></i><i class="sk" style="--w:75%"></i></div><div class="side"><i class="sk pill" style="--w:96px"></i><i class="sk big" style="--w:70%"></i><i class="sk"></i><i class="sk" style="--w:45%"></i><i class="sk" style="--w:85%"></i><i class="sk" style="--w:60%"></i><i class="sk"></i><i class="sk" style="--w:50%"></i><i class="sk" style="--w:75%"></i></div><div class="side"><i class="sk pill" style="--w:96px"></i><i class="sk big" style="--w:70%"></i><i class="sk"></i><i class="sk" style="--w:45%"></i><i class="sk" style="--w:85%"></i><i class="sk" style="--w:60%"></i><i class="sk"></i><i class="sk" style="--w:50%"></i><i class="sk" style="--w:75%"></i></div></div></div>
 </div></section>
 
 <section id="maps"><details class="part" open>
   <summary><svg class="i" aria-hidden="true"><use href="#i-right"/></svg><h2>Where they are</h2></summary>
   <div class="fold">
-  <p class="sub">Point at a neighborhood to find its matches in the other two cities. Choose one to read about it.</p>
+  <p class="sub">Point at a neighborhood to find its matches in the other cities. Choose one to read about it.</p>
   <div class="tone"><div class="tabs" id="tones" data-label="Color by" role="group" aria-label="Color the maps by"></div></div>
-  <div class="maps" id="draw"><figure class="card map" aria-hidden="true"><i class="sk pill" style="--w:96px"></i><figcaption><i class="sk" style="--w:60%"></i></figcaption><i class="sk mapbox"></i></figure><figure class="card map" aria-hidden="true"><i class="sk pill" style="--w:96px"></i><figcaption><i class="sk" style="--w:60%"></i></figcaption><i class="sk mapbox"></i></figure><figure class="card map" aria-hidden="true"><i class="sk pill" style="--w:96px"></i><figcaption><i class="sk" style="--w:60%"></i></figcaption><i class="sk mapbox"></i></figure></div>
+  <div class="maps" id="draw"><figure class="card map" aria-hidden="true"><i class="sk pill" style="--w:96px"></i><figcaption><i class="sk" style="--w:60%"></i></figcaption><i class="sk mapbox"></i></figure><figure class="card map" aria-hidden="true"><i class="sk pill" style="--w:96px"></i><figcaption><i class="sk" style="--w:60%"></i></figcaption><i class="sk mapbox"></i></figure><figure class="card map" aria-hidden="true"><i class="sk pill" style="--w:96px"></i><figcaption><i class="sk" style="--w:60%"></i></figcaption><i class="sk mapbox"></i></figure><figure class="card map" aria-hidden="true"><i class="sk pill" style="--w:96px"></i><figcaption><i class="sk" style="--w:60%"></i></figcaption><i class="sk mapbox"></i></figure></div>
   <p class="mkey"><span id="scale">Fewer renters <i></i> More renters</span><span id="blank"><b></b> No separate figure</span><span><u></u> Dot: too small or unofficial to outline</span><span class="scales">The maps are at different scales.</span><span id="aside" hidden></span></p>
   </div>
 </details></section>
@@ -347,7 +359,7 @@ dialog,#detail,#big{inset:0;width:100vw;max-width:none;height:100dvh;border-radi
 <section id="pairs"><details class="part" open>
   <summary><svg class="i" aria-hidden="true"><use href="#i-right"/></svg><h2 id="ph">All 46 matches with population, income, walkability and renters</h2></summary>
   <div class="fold">
-  <p class="sub" id="psub">Grouped by part of Seattle. Each match starts with the Seattle neighborhood, then San Francisco, then Portland. Striped bars are second matches.</p>
+  <p class="sub" id="psub">Grouped by part of Seattle. Each match starts with the Seattle neighborhood, then San Francisco, Portland and Edinburgh. Striped bars are second matches.</p>
   <div class="tools">
     <div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search names, people or feel" aria-label="Search matches" autocomplete="off"></div>
     <button class="btn outline" id="filter" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#i-filters"/></svg>Filters<b id="active"></b></button>
@@ -355,7 +367,7 @@ dialog,#detail,#big{inset:0;width:100vw;max-width:none;height:100dvh;border-radi
     <div class="tabs" data-filter id="shows" data-label="Compare" role="group" aria-label="City to compare"></div>
     <div class="tabs" data-filter id="sorts" data-label="Sort" role="group" aria-label="Sort matches"></div>
   </div>
-  <div class="meta"><div class="legend"><p class="count" id="count" role="status"></p><p class="key" id="key"><span class="sea">Seattle</span><span class="sf">San Francisco</span><span class="pdx">Portland</span></p><p class="count ck"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>Population (~ nearby)</p><p class="count ck"><svg class="i" aria-hidden="true"><use href="#i-cash"/></svg>Income (estimate)</p><p class="count ck"><svg class="i" aria-hidden="true"><use href="#i-steps"/></svg>Walkability, 1 to 20</p><p class="count ck"><svg class="i" aria-hidden="true"><use href="#i-cart"/></svg>Trader Joe’s</p></div><button class="btn outline" id="all"></button></div>
+  <div class="meta"><div class="legend"><p class="count" id="count" role="status"></p><p class="key" id="key"><span class="sea">Seattle</span><span class="sf">San Francisco</span><span class="pdx">Portland</span><span class="edi">Edinburgh</span></p><p class="count ck"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>Population (~ nearby)</p><p class="count ck"><svg class="i" aria-hidden="true"><use href="#i-cash"/></svg>Income (estimate, US only)</p><p class="count ck"><svg class="i" aria-hidden="true"><use href="#i-steps"/></svg>Walkability, 1 to 20 (US only)</p><p class="count ck"><svg class="i" aria-hidden="true"><use href="#i-cart"/></svg>Trader Joe’s</p></div><button class="btn outline" id="all"></button></div>
   <div id="list"><i class="sk" aria-hidden="true"></i><i class="sk tall" aria-hidden="true"></i><i class="sk tall" aria-hidden="true"></i><i class="sk tall" aria-hidden="true"></i><i class="sk tall" aria-hidden="true"></i><i class="sk tall" aria-hidden="true"></i><i class="sk tall" aria-hidden="true"></i><i class="sk tall" aria-hidden="true"></i><i class="sk tall" aria-hidden="true"></i><i class="sk tall" aria-hidden="true"></i><i class="sk" aria-hidden="true"></i><i class="sk" aria-hidden="true"></i><i class="sk" aria-hidden="true"></i><i class="sk" aria-hidden="true"></i></div>
   </div>
 </details></section>
@@ -383,7 +395,7 @@ dialog,#detail,#big{inset:0;width:100vw;max-width:none;height:100dvh;border-radi
 <section id="others"><details class="part" open>
   <summary><svg class="i" aria-hidden="true"><use href="#i-right"/></svg><h2>Starting from another city</h2></summary>
   <div class="fold">
-  <p class="sub" id="osub">Every San Francisco and Portland place on the list, with the Seattle neighborhoods it resembles.</p>
+  <p class="sub" id="osub">Every San Francisco, Portland and Edinburgh place on the list, with the Seattle neighborhoods it resembles.</p>
   <div class="tools"><div class="tabs" id="froms" role="group" aria-label="City to list"></div></div>
   <div class="idx" id="idx"><i class="sk" aria-hidden="true"></i><i class="sk" aria-hidden="true"></i><i class="sk" aria-hidden="true"></i><i class="sk" aria-hidden="true"></i><i class="sk" aria-hidden="true"></i><i class="sk" aria-hidden="true"></i><i class="sk" aria-hidden="true"></i><i class="sk" aria-hidden="true"></i><i class="sk" aria-hidden="true"></i><i class="sk" aria-hidden="true"></i><i class="sk" aria-hidden="true"></i><i class="sk" aria-hidden="true"></i></div>
   </div>
@@ -395,13 +407,14 @@ dialog,#detail,#big{inset:0;width:100vw;max-width:none;height:100dvh;border-radi
   <div class="fold">
   <ul class="cards">
     <li class="card"><h3>What the renters bar shows</h3><p>Each figure is the share of occupied homes that are rented. Two dozen places have none, such as Pike Place, as they are too small, unofficial or split between areas.</p></li>
-    <li class="card"><h3>Where figures come from</h3><p>Renters are from the American Community Survey: <a href="https://data-seattlecitygis.opendata.arcgis.com/datasets/ac2d58e75faa46628a148939199b4f8d_0">Seattle</a> 2020 to 2024 (Southcenter 2019 to 2023), <a href="https://default.sfplanning.org/publications_reports/SF_NGBD_SocioEconomic_Profiles/2012-2016_ACS_Profile_Neighborhoods_Final.pdf">San Francisco</a> 2012 to 2016 and <a href="https://www.portland.gov/civic/myneighborhood/neighborhood-profile-maps">Portland</a> 2017 to 2021, based on homeownership rates.</p></li>
+    <li class="card"><h3>Where figures come from</h3><p>Renters are from the American Community Survey: <a href="https://data-seattlecitygis.opendata.arcgis.com/datasets/ac2d58e75faa46628a148939199b4f8d_0">Seattle</a> 2020 to 2024 (White Center 2019 to 2023), <a href="https://default.sfplanning.org/publications_reports/SF_NGBD_SocioEconomic_Profiles/2012-2016_ACS_Profile_Neighborhoods_Final.pdf">San Francisco</a> 2012 to 2016 and <a href="https://www.portland.gov/civic/myneighborhood/neighborhood-profile-maps">Portland</a> 2017 to 2021, based on homeownership rates. Edinburgh has its own card.</p></li>
     <li class="card"><h3>Borders do not line up</h3><p>Each city draws its own areas. Some figures cover a wider area than the name suggests, and seven Seattle ones cover only the dense core. Each match says so.</p></li>
     <li class="card"><h3>Population and income</h3><p>Population is the <a href="https://www.census.gov/programs-surveys/decennial-census/decade/2020/2020-census-main.html">2020 census</a> count in each outline, or near each dot. Median income per household is an estimate from <a href="https://www.census.gov/programs-surveys/acs">census survey</a> tracts, 2019 to 2023. Race and ethnicity are 2020 census shares over the same area as the population.</p></li>
-    <li class="card"><h3>How places were matched</h3><p>All Portland matches and 77 San Francisco ones are editorial picks, so treat them as a starting point. Those two cities are compared by way of Seattle.</p></li>
-    <li class="card"><h3>Where maps come from</h3><p>Outlines are simplified from city maps of <a href="https://catalog.data.gov/dataset/neighborhood-map-atlas-neighborhoods">Seattle</a>, <a href="https://www.tukwilawa.gov/city-maps">Tukwila</a>, <a href="https://data.sfgov.org/d/pty2-tcw4">San Francisco</a> and <a href="https://gis-pdx.opendata.arcgis.com/datasets/1e95d9b9076742ed9a71de0535ac255c_3">Portland</a>. They can differ from the areas that the renter figures cover, so use them as a rough guide.</p></li>
+    <li class="card"><h3>How places were matched</h3><p>All Portland and Edinburgh matches and 77 San Francisco ones are editorial picks, so treat them as a starting point. Those three cities are compared by way of Seattle.</p></li>
+    <li class="card"><h3>Edinburgh’s figures</h3><p>Population, renters and ethnic groups are from <a href="https://www.scotlandscensus.gov.uk/">Scotland’s Census 2022</a> (National Records of Scotland, Open Government Licence). Renters are homes that are not owned. Income and walkability are left out, as the US sources do not cover Scotland.</p></li>
+    <li class="card"><h3>Where maps come from</h3><p>Outlines are simplified from city maps of <a href="https://catalog.data.gov/dataset/neighborhood-map-atlas-neighborhoods">Seattle</a>, <a href="https://tigerweb.geo.census.gov/">White Center</a>, <a href="https://data.sfgov.org/d/pty2-tcw4">San Francisco</a>, <a href="https://gis-pdx.opendata.arcgis.com/datasets/1e95d9b9076742ed9a71de0535ac255c_3">Portland</a> and <a href="https://services2.arcgis.com/1qjjJoUN1p26Md36/ArcGIS/rest/services/EdinNaturalNeighbourhoods/FeatureServer">Edinburgh</a> (Open Government Licence, contains Ordnance Survey data © Crown copyright). They can differ from the areas the figures cover.</p></li>
     <li class="card"><h3>Walkability and Trader Joe’s</h3><p>The EPA’s <a href="https://www.epa.gov/smartgrowth/national-walkability-index-user-guide-and-methodology">national index</a> from 2021 scores crossings, transit stops and mixed uses. A cart marks a <a href="https://locations.traderjoes.com/">store</a> inside or within a block or two, as of 12/28/26.</p></li>
-    <li class="card"><h3>Descriptions and picture</h3><p>Descriptions, pros and cons are opinions in broad strokes from December 2026, and can go out of date. The skyline is made with AI and is not a real photograph.</p></li>
+    <li class="card"><h3>Descriptions and picture</h3><p>Descriptions, pros and cons are opinions in broad strokes from December 2026, and can go out of date. The skyline is made with AI, is not a real photograph and does not show Edinburgh.</p></li>
   </ul>
   </div>
 </details></div></footer>
@@ -417,7 +430,7 @@ dialog,#detail,#big{inset:0;width:100vw;max-width:none;height:100dvh;border-radi
   <div id="fields"></div>
   <div class="foot"><button class="btn outline" id="reset">Reset</button><button class="btn" id="apply" data-close></button></div>
 </dialog>
-<dialog id="panel" aria-labelledby="ptitle">
+<dialog id="panel" class="slides" aria-labelledby="ptitle">
   <div class="top"><div><h2 id="ptitle"></h2><button class="x" data-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></div>
   <div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="pq" type="search" placeholder="Search neighborhoods" aria-label="Search neighborhoods" autocomplete="off"></div></div>
   <div id="opts"></div>
@@ -427,9 +440,9 @@ dialog,#detail,#big{inset:0;width:100vw;max-width:none;height:100dvh;border-radi
 <dialog id="big" aria-labelledby="btitle">
   <div class="top"><div><h2 id="btitle"></h2><button class="x" data-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></div></div>
   <div id="bigbody"><div id="frame"><div id="stage" tabindex="0" role="region" aria-label="Map, scrolls when zoomed in"></div><div id="zoom"><button class="x" id="closer" aria-label="Zoom in"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button><button class="x" id="wider" aria-label="Zoom out"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button></div></div>
-  <div id="beside"><p class="muted">Choose a neighborhood to read about it. Zoom in to see more names.</p></div></div>
+  <div id="beside"><h3>Explore the map</h3><p class="muted">Choose a neighborhood to read about it. Zoom in to see more names.</p><div id="lent"></div><div id="brief"></div></div></div>
 </dialog>
-<dialog id="detail" aria-labelledby="dname">
+<dialog id="detail" class="slides" aria-labelledby="dname">
   <div class="dbar"><button class="x" id="back" aria-label="Back"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg></button><div class="dhead"><h2 class="name" id="dname"></h2><p id="dwhere"></p></div><button class="x" id="copy" type="button" title="Copy link" aria-label="Copy link"><svg class="i ln" aria-hidden="true"><use href="#i-link"/></svg><svg class="i ok" aria-hidden="true"><use href="#i-check"/></svg></button><span id="copied" role="status"></span><button class="x" data-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></div>
   <p id="byhand" hidden><label>Copy this link: <input readonly></label></p>
   <div id="dbody" tabindex="-1"></div>
@@ -440,7 +453,8 @@ dialog,#detail,#big{inset:0;width:100vw;max-width:none;height:100dvh;border-radi
 <script src="maps.js"></script>
 <script src="walk.js"></script>
 <script src="people.js"></script><script src="income.js"></script><script src="race.js"></script><script src="feel.js"></script><script src="who.js"></script>
-<script src="pros.js"></script><script src="places.js"></script><script src="buses.js"></script>
+<script src="pros.js"></script><script src="places.js"></script><script src="buses.js"></script><script src="bars.js"></script>
+<script src="edinburgh-data.js"></script><script src="edinburgh-spots.js"></script><script src="edinburgh.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),all=s=>[...document.querySelectorAll(s)];
@@ -450,20 +464,22 @@ const icon=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const saved=k=>{try{return localStorage.getItem(k)}catch{return null}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 
 /* Data */
-const CITY={sea:'Seattle',sf:'San Francisco',pdx:'Portland'};
+const CITY={sea:'Seattle',sf:'San Francisco',pdx:'Portland',edi:'Edinburgh'};
 // Parts of each city, in the order the list shows them, and the small parts folded into a bigger one
-const PARTS={sea:['Central','West','North','East','South'],sf:['Central','North','West','South','East','East Bay'],pdx:['North','Northeast','Northwest','Southwest','South','Southeast']};
-const FOLD={sea:{},sf:{Northeast:'North',Northwest:'West',Southwest:'West',Southeast:'South'},pdx:{'North and Northeast':'Northeast','Northeast and Southeast':'Northeast'}};
+const PARTS={sea:['Central','West','North','East','South'],sf:['Central','North','West','South','East','East Bay'],pdx:['North','Northeast','Northwest','Southwest','South','Southeast'],edi:['Central','North','West','South','East']};
+const FOLD={sea:{},sf:{Northeast:'North',Northwest:'West',Southwest:'West',Southeast:'South'},pdx:{'North and Northeast':'Northeast','Northeast and Southeast':'Northeast'},edi:{}};
+// The cities matched with Seattle. Two of them are compared by way of it
+const AWAY=['sf','pdx','edi'];
 // Every neighborhood has its own link, made from its name: #ballard, #sf-marina, #pdx-kenton.
 // Renaming a place in data.js changes its link, so links already shared would stop working.
 // Each entry: rows are its records in data.js, first matches first; to[city] lists its matches there, best first.
 const byId={};
-// Places outside the three cities, named by the city they are really in
-const TOWN={southcenter:'Tukwila','sf-berkeley-s-telegraph-ave':'Berkeley'};
+// Places outside the cities, named by the city or county they are really in
+const TOWN={'white-center':'King County','sf-berkeley-s-telegraph-ave':'Berkeley'};
 for(const p of PLACES){
   const i=p.why.indexOf('. ');p.feel=p.why.slice(0,i);p.who=p.why.slice(i+2);
-  const home=byId[slug(p.sea)]={id:slug(p.sea),city:'sea',name:p.sea,rent:p.seaR,area:p.part,rows:[p],to:{sf:[],pdx:[]}};
-  for(const c of ['sf','pdx'])for(const second of [false,true]){
+  const home=byId[slug(p.sea)]={id:slug(p.sea),city:'sea',name:p.sea,rent:p.seaR,area:p.part,rows:[p],to:{sf:[],pdx:[],edi:[]}};
+  for(const c of AWAY)for(const second of [false,true]){
     const k=c+(second?'2':''),name=p[k];if(!name)continue;
     const id=c+'-'+slug(name),e=byId[id]??={id,city:c,name,rent:p[k+'R'],area:ABOUT[id][3],links:[],to:{}};
     e.links.push({e:home,second,p});home.to[c].push({e,second,p});
@@ -475,16 +491,15 @@ for(const x of MORE){
   const e=byId[id]={id,city:'sf',name:x.sf,rent:x.sfR,area:ABOUT[id][3],links:[{...m,e:home}],to:{}};
   (home.more??=[]).push({...m,e});
 }
-const sorted={sea:[],sf:[],pdx:[]};
+const sorted={sea:[],sf:[],pdx:[],edi:[]};
 for(const e of Object.values(byId)){
   sorted[e.city].push(e);
   e.group=FOLD[e.city][e.area]??e.area;e.cap=TOWN[e.id]??CITY[e.city];
   if(e.city==='sea')continue;
   e.to.sea=e.links.sort((a,b)=>a.second-b.second);e.rows=e.links.map(m=>m.p);
-  // San Francisco and Portland only ever matched Seattle, so between those two
+  // The other cities only ever matched Seattle, so between two of them
   // a match goes by way of a Seattle neighborhood
-  const o=e.city==='sf'?'pdx':'sf',seen=new Set();
-  e.to[o]=e.links.map(m=>({e:m.e.to[o][0].e,second:m.second,via:m.e,p:m.p})).filter(m=>!seen.has(m.e)&&seen.add(m.e));
+  for(const o of AWAY)if(o!==e.city){const seen=new Set();e.to[o]=e.links.map(m=>({e:m.e.to[o][0].e,second:m.second,via:m.e,p:m.p})).filter(m=>!seen.has(m.e)&&seen.add(m.e))}
 }
 const listed=[...sorted.sea]; // Seattle in the order of data.js
 for(const c in sorted)sorted[c].sort((a,b)=>a.name.localeCompare(b.name));
@@ -506,20 +521,28 @@ const walk=e=>{const w=Math.round(WALK[e.id]);return `<span class="rent walk"><s
 const people=e=>{const near=!(e.id in PEOPLE),n=near?NEAR[e.id]:PEOPLE[e.id];return `<span class="rent pop"><span>Population${near?' nearby':''}</span><span>${near&&n?'about ':''}<b>${n?n.toLocaleString('en-US'):'Almost none'}</b></span></span>`};
 // Estimated from census tracts, so it says "about". The survey stops counting at $200,000
 const earn=e=>{const n=INCOME[e.id];return `<span class="rent pop"><span>Median income${e.id in PEOPLE?'':' nearby'}</span><span>${n?n>200000?'<b>Over $200,000</b>':`about <b>$${n.toLocaleString('en-US')}</b>`:'<b>No figure</b>'}</span></span>`};
-const stats=e=>people(e)+earn(e)+rent(e.rent)+walk(e);
+// The income and walkability sources cover only the US, so Edinburgh goes without those lines
+const abroad=e=>e.city==='edi';
+const stats=e=>people(e)+(abroad(e)?'':earn(e))+rent(e.rent)+(abroad(e)?'':walk(e));
 const shops=e=>SHOPS[e.id]??[];
 const cart=e=>shops(e).some(s=>s[1]<2)?`<span class="cart" data-shop="${e.id}" role="img" aria-label="Trader Joe’s: ${esc(shops(e).map(store).join('; '))}">${icon('cart')}</span>`:'';
 const store=([a,k])=>k===2?`Coming soon at ${a}`:a+(k?', just outside the neighborhood':'');
 // The bus lines that stop in a place, each a link to the agency's page. Pointing at one shows where it goes
-const AGENCY={sea:['King County Metro','Route '],sf:['the San Francisco Municipal Transportation Agency',''],pdx:['TriMet','Line '],brk:['AC Transit','Line ']};
+const AGENCY={sea:['King County Metro','Route '],sf:['the San Francisco Municipal Transportation Agency',''],pdx:['TriMet','Line '],edi:['Lothian Buses',''],brk:['AC Transit','Line ']};
 const fleet=id=>id==='sf-berkeley-s-telegraph-ave'?'brk':byId[id].city;
 const called=(f,n)=>f==='sf'?[`${n} ${LINES.sf[n][0]}`,'']:[(/Line$/.test(n)?'RapidRide ':/^FX/.test(n)?'':AGENCY[f][1])+n,LINES[f][n][0]];
-const buses=e=>{const f=fleet(e.id);return `<ul class="lines" aria-label="Bus lines">${BUSES[e.id].map(n=>{const [a,b]=called(f,n);return `<li><a href="${LINES[f][n][1]}" data-line="${f}|${n}" aria-label="${esc(b?a+': '+b:a)}">${n}</a></li>`}).join('')}</ul><p class="src">Bus lines that stop ${e.id in PEOPLE?'in or within about a block of the neighborhood':'within a quarter mile'}, from ${AGENCY[f][0]}, ${BUSES_ON}. Choose one for its map and schedule.</p>`};
+const buses=e=>{const f=fleet(e.id);return `<ul class="lines" aria-label="Bus lines">${BUSES[e.id].map(n=>{const [a,b]=called(f,n);return `<li><a href="${LINES[f][n][1]}" data-line="${f}|${n}" aria-label="${esc(b?a+': '+b:a)}">${n}</a></li>`}).join('')}</ul><p class="src">Bus lines that stop ${e.id in PEOPLE?'in or within about a block of the neighborhood':'within a quarter mile'}, from ${AGENCY[f][0]}, ${abroad(e)?EDI_BUSES_ON:BUSES_ON}. Choose one for its map and schedule.</p>`};
 // Spots to linger outside home and work. The credit is a condition of using OpenStreetMap
-const spots=e=>`<ul class="spots">${THIRD[e.id].map(([n,k,i,s,out])=>`<li>${icon(i)}<span><b>${esc(n)}</b><span>${esc(k+(s?' on '+s:'')+(out?', nearby':''))}</span></span></li>`).join('')}</ul><p>Recommended places to linger outside home and work. Check that they are open before you go. Place data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, 12/29/26.</p>`;
+const OSM='<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, ';
+const spotList=(e,l,note)=>`<ul class="spots">${l.map(([i,n,text])=>`<li>${icon(i)}<span><b>${esc(n)}</b><span>${esc(text)}</span></span></li>`).join('')}</ul><p>${note} Check that they are open before you go. Place data from ${OSM}${abroad(e)?'12/30/26':'12/29/26'}.</p>`;
+const spots=e=>spotList(e,THIRD[e.id].map(([n,k,i,s,out])=>[i,n,k+(s?' on '+s:'')+(out?', nearby':'')]),'Recommended places to linger outside home and work.');
+// Five bars, the last value being how many miles outside the neighborhood each one is
+const bars=e=>spotList(e,BARS[e.id].map(([n,k,s,far])=>['beer',n,k+(s?' on '+s:'')+(far>.5?`, about ${far} mile${far===1?'':'s'} away`:far?', nearby':'')]),BARS[e.id].some(b=>b[3])?'Five bars in or closest to the neighborhood.':'Five bars in the neighborhood.');
 // Shares of everyone counted in the 2020 census, as a donut. Order and colors are the same for every place, and were tested
 // so that neighbors stay apart for color-blind readers. Groups under 1 percent share one gray slice.
 const RACES=[['White',0],['Black or African American',1],['Asian',2],['Hispanic or Latino',3],['Another race',6],['Two or more races',7],['American Indian or Alaska Native',4],['Native Hawaiian or Pacific Islander',5]];
+// Scotland's census asks about ethnic group in its own words, so Edinburgh has its own list
+const GROUPS=['White Scottish','Other White British','Other White','Asian','African, Caribbean or Black','Mixed or multiple groups','Another group'].map((n,i)=>[n,i]);
 // One slice, clockwise from the top between two angles: 26 wide, corners rounded, with a straight 2 px gap to its neighbors
 const polar=(r,a)=>[100+r*Math.sin(a),100-r*Math.cos(a)].map(n=>n.toFixed(2));
 const wedge=(a,b)=>{
@@ -527,15 +550,15 @@ const wedge=(a,b)=>{
   return `M${s(R,c)}A${R} ${R} 0 ${big(R)} 1 ${e(R,c)}Q${e(R)} ${e(R-c)}L${e(r+c)}Q${e(r)} ${e(r,c)}A${r} ${r} 0 ${big(r)} 0 ${s(r,c)}Q${s(r)} ${s(r+c)}L${s(R-c)}Q${s(R)} ${s(R,c)}Z`;
 };
 const race=e=>{
-  const v=RACE[e.id];if(!v)return '<p class="muted">Too few people live here for a breakdown.</p>';
-  const l=RACES.map(([n,i],k)=>[n,v[i],k+1]),few=l.filter(x=>x[1]<1),rest=few.reduce((t,x)=>t+x[1],0),show=l.filter(x=>x[1]>=1);
+  const uk=abroad(e),v=(uk?EDI_RACE:RACE)[e.id];if(!v)return '<p class="muted">Too few people live here for a breakdown.</p>';
+  const l=(uk?GROUPS:RACES).map(([n,i],k)=>[n,v[i],k+1]),few=l.filter(x=>x[1]<1),rest=few.reduce((t,x)=>t+x[1],0),show=l.filter(x=>x[1]>=1);
   if(rest>0)show.push(['All other groups',rest,0]);
   const all=show.reduce((t,x)=>t+x[1],0);let at=0;
   const arcs=show.map(([,p,k],i)=>{
     const a=at,b=at+=p/all*2*Math.PI,[x1,y1]=polar(81,a),[x2,y2]=polar(81,b),d=wedge(a,b);
     return `<linearGradient id="rg${i}" class="r${k}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop/><stop offset=".7"/></linearGradient><g data-i="${i}"><path d="${d}" fill="url(#rg${i})"/><path d="${d}" fill="url(#sheen)"/></g>`}).join('');
   const pc=p=>p<1?'Under 1%':Math.round(p)+'%',n=(PEOPLE[e.id]??NEAR[e.id]).toLocaleString('en-US');
-  return `<div class="race"><div class="donut"><svg viewBox="0 0 200 200" aria-hidden="true"><radialGradient id="sheen" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="94"><stop offset=".72" stop-color="#000" stop-opacity=".09"/><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset=".93" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></radialGradient><mask id="sweep" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><circle class="sweep" cx="100" cy="100" r="81" pathLength="100" transform="rotate(-90 100 100)"/></mask><circle class="groove" cx="100" cy="100" r="81"/><circle class="rim" cx="100" cy="100" r="97.5"/><circle class="rim" cx="100" cy="100" r="64.5"/><g mask="url(#sweep)">${arcs}</g></svg><p aria-hidden="true" data-rest="${n}|people"><b>${n}</b><span>people</span></p></div><ul>${show.map(([t,p,k],i)=>`<li data-i="${i}" data-v="${pc(p)}"><i class="r${k}"></i><span>${t}</span><b${p<1?'':` data-n="${Math.round(p)}"`}>${pc(p)}</b></li>`).join('')}</ul></div><p class="src">${few.length?`Under 1 percent${few.length>1?' each':''}: ${few.map(x=>x[0].replace('Another','another')).join(', ')}. `:''}From the 2020 census${e.id in NEAR?', within a quarter mile':''}. Hispanic or Latino includes people of any race, and everyone is counted once.</p>`;
+  return `<div class="race"><div class="donut"><svg viewBox="0 0 200 200" aria-hidden="true"><radialGradient id="sheen" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="94"><stop offset=".72" stop-color="#000" stop-opacity=".09"/><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset=".93" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></radialGradient><mask id="sweep" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><circle class="sweep" cx="100" cy="100" r="81" pathLength="100" transform="rotate(-90 100 100)"/></mask><g mask="url(#sweep)">${arcs}</g></svg><p aria-hidden="true" data-rest="${n}|people"><b>${n}</b><span>people</span></p></div><ul>${show.map(([t,p,k],i)=>`<li data-i="${i}" data-v="${pc(p)}"><i class="r${k}"></i><span>${t}</span><b${p<1?'':` data-n="${Math.round(p)}"`}>${pc(p)}</b></li>`).join('')}</ul></div><p class="src">${few.length?`Under 1 percent${few.length>1?' each':''}: ${few.map(x=>x[0].replace('Another','another')).join(uk?'; ':', ')}. `:''}From ${uk?'Scotland’s Census 2022':'the 2020 census'}${e.id in NEAR?', within a quarter mile':''}. ${uk?'The groups are the ones that census uses, so they differ from those of the US cities.':'Hispanic or Latino includes people of any race, and everyone is counted once.'}</p>`;
 };
 // Pointing at a slice or its row brings both forward and puts the share in the middle
 function slice(t){
@@ -552,8 +575,10 @@ const own=e=>facts([['The feel',FEEL[e.id]],['Who lives there',WHO[e.id]]]);
 // Notes about the figures for a place and its matches
 // A Seattle record's note covers both of its San Francisco matches, so a San Francisco place keeps only the parts about itself
 const mine=(e,p)=>e.city!=='sf'||!p.note||!p.sf2?p.note:p.note.split('; ').filter(n=>p.sf2===e.name?!/San Francisco figure\b|outside San Francisco/.test(n):!n.includes(p.sf2)).join('; ');
-const notes=(e,main,pdx)=>[...new Set(e.rows.flatMap(p=>[main&&mine(e,p),pdx&&p.pdxNote].filter(Boolean).map(n=>(e.rows.length>1?p.sea+': ':'')+n)))];
-const shownNotes=e=>notes(e,true,city==='pdx'||has('pdx'));
+// Away from Seattle second matches are not listed, so notes about only those are left out
+const fits=(e,p,note)=>e.city==='sea'||!note?note:note.split('; ').filter(n=>!AWAY.some(c=>{const b=p[c+'2'];return b&&b!==e.name&&n.includes(b)&&!n.includes(p[c])})).join('; ');
+const notes=(e,main,more)=>[...new Set(e.rows.flatMap(p=>[main&&mine(e,p),...more.map(c=>p[c+'Note'])].map(n=>fits(e,p,n)).filter(Boolean).map(n=>(e.rows.length>1?p.sea+': ':'')+n)))];
+const shownNotes=e=>notes(e,true,['pdx','edi'].filter(c=>city===c||has(c)));
 
 // Percentages count up with their bars, the first time each comes into view
 const calm=matchMedia('(prefers-reduced-motion:reduce)'),counted=new Set();
@@ -603,12 +628,12 @@ function setBase(c,id){
   cur=id?byId[id]:cur.city===c?cur:cur.to[c][0].e;city=c;
   part='All';shown='both';from=others()[0];
   opened.clear();for(const p of $('q').value.trim()?PARTS[c]:PARTS[c].slice(0,1))opened.add(p);
-  const [a,b]=others().map(x=>CITY[x]),me=CITY[c],sea=c==='sea',n=sorted[c].length;
+  const [a,b,d]=others().map(x=>CITY[x]),me=CITY[c],sea=c==='sea',n=sorted[c].length;
   $('ph').textContent=`All ${n} matches with population, income, walkability and renters`;
-  $('psub').textContent=sea?PLAIN.psub:`Grouped by part of ${me}. Each match starts with the ${me} neighborhood, then ${a}, then ${b}, which is matched by way of Seattle. Striped bars are second matches.`;
-  $('osub').textContent=`Every ${a} and ${b} place on the list, with the ${me} neighborhoods it resembles.${sea?'':` ${b} is matched by way of Seattle.`}`;
+  $('psub').textContent=sea?PLAIN.psub:`Grouped by part of ${me}. Each match starts with the ${me} neighborhood, then ${a}, ${b} and ${d}. ${b} and ${d} are matched by way of Seattle. Striped bars are second matches.`;
+  $('osub').textContent=`Every ${a}, ${b} and ${d} place on the list, with the ${me} neighborhoods it resembles.${sea?'':` ${b} and ${d} are matched by way of Seattle.`}`;
   $('key').innerHTML=[c,...others()].map(x=>`<span class="${x}">${CITY[x]}</span>`).join('');
-  $('figs').innerHTML=sea?PLAIN.figs:others().map(figures).join('');
+  $('figs').innerHTML=sea?PLAIN.figs+figures('edi'):others().map(figures).join('');
   show();list();index();paint(cur);
 }
 // The three findings for the base city against another one, worked out from first matches
@@ -669,8 +694,10 @@ const cities=()=>others().map(c=>[c,CITY[c]]);
 // The list writes a count near a dot with a ~, since it has no outline to count inside
 const heads=e=>{const near=!(e.id in PEOPLE),n=(near?NEAR[e.id]:PEOPLE[e.id]).toLocaleString('en-US'),t=near?`About ${n} people within a quarter mile`:`Population ${n}`;return `<span class="ppl" role="img" aria-label="${t}" title="${t}">${icon('users')}${near?'~':''}${n}</span>`};
 // Short form of the median income for a list row: $105k, or $200k+ at the top of the survey's range
-const cash=e=>{const n=INCOME[e.id],near=e.id in PEOPLE?'':' nearby',t=n?`Median income${near} ${n>200000?'over $200,000':'about $'+n.toLocaleString('en-US')}`:'No median income figure';return `<span class="ppl" role="img" aria-label="${t}" title="${t}">${icon('cash')}${n?n>200000?'$200k+':`$${n/1000}k`:'None'}</span>`};
-const feet=e=>{const n=Math.round(WALK[e.id]),t=`Walkability ${n} of 20`;return `<span class="ppl" role="img" aria-label="${t}" title="${t}">${icon('steps')}${n}</span>`};
+// A place with no figure from the US sources keeps its column empty, under the icon in the first row
+const blank=(e,i)=>`<span class="ppl" aria-hidden="true">${icon(i)}&nbsp;</span>`;
+const cash=e=>{if(abroad(e))return blank(e,'cash');const n=INCOME[e.id],near=e.id in PEOPLE?'':' nearby',t=n?`Median income${near} ${n>200000?'over $200,000':'about $'+n.toLocaleString('en-US')}`:'No median income figure';return `<span class="ppl" role="img" aria-label="${t}" title="${t}">${icon('cash')}${n?n>200000?'$200k+':`$${n/1000}k`:'None'}</span>`};
+const feet=e=>{if(abroad(e))return blank(e,'steps');const n=Math.round(WALK[e.id]),t=`Walkability ${n} of 20`;return `<span class="ppl" role="img" aria-label="${t}" title="${t}">${icon('steps')}${n}</span>`};
 const row=(c,e)=>`<div class="row ${c}"><div class="nm"><button data-open="${e.id}" aria-haspopup="dialog">${esc(e.name)}</button>${cart(e)}</div>${heads(e)}${cash(e)}${feet(e)}<div class="track">${e.rent==null?'<em>No separate figure</em>':`${bar(e.rent)}<span data-n="${e.rent}" data-k="${e.id}">${e.rent}%</span>`}</div></div>`;
 // Distance from the base city's share, averaged over the first matches on show that have a figure
 function gap(e,on){
@@ -678,21 +705,21 @@ function gap(e,on){
   return e.rent==null||!g.length?null:g.reduce((a,b)=>a+b)/g.length;
 }
 function list(){
-  const on=others().filter(has),t=$('q').value.trim().toLowerCase(),pdx=city==='pdx'||has('pdx');
+  const on=others().filter(has),t=$('q').value.trim().toLowerCase(),also=['pdx','edi'].filter(c=>city===c||has(c));
   seg($('parts'),'part',['All',...PARTS[city]].map(p=>[p,p]),part);$('parts').ariaLabel='Part of '+CITY[city];
-  seg($('shows'),'show',[['both','Both cities'],...cities()],shown);
+  seg($('shows'),'show',[['both','All cities'],...cities()],shown);
   seg($('sorts'),'sort',[['area',city==='sea'?'As listed':'By name'],['close','Closest share'],['wide','Widest gap']],sort);
-  const words=e=>[e.name,...on.flatMap(c=>e.to[c].map(m=>m.e.name)),...e.rows.flatMap(p=>pdx?[p.why,p.pdxWhy]:p.why)].join(' ').toLowerCase();
+  const words=e=>[e.name,...on.flatMap(c=>e.to[c].map(m=>m.e.name)),...e.rows.flatMap(p=>[p.why,...also.map(c=>p[c+'Why'])])].join(' ').toLowerCase();
   let l=(city==='sea'?listed:sorted[city]).filter(e=>(part==='All'||e.group===part)&&words(e).includes(t));
   if(sort!=='area'){
     const g=new Map(l.map(e=>[e,gap(e,on)])),s=sort==='close'?1:-1;
     l=[...l].sort((a,b)=>(g.get(a)==null)-(g.get(b)==null)||s*(g.get(a)-g.get(b)));
   }
-  $('count').textContent=l.length+(l.length===1?' neighborhood':' neighborhoods')+(sort==='area'?'':', sorted within each area by gap with '+(shown==='both'?'both first matches':'the first match'));
+  $('count').textContent=l.length+(l.length===1?' neighborhood':' neighborhoods')+(sort==='area'?'':', sorted within each area by gap with '+(shown==='both'?'all first matches':'the first match'));
   const n=(part!=='All')+(shown!=='both')+(sort!=='area');
   $('active').textContent=n||'';$('filter').ariaLabel=n?`Filters, ${n} on`:'Filters';
   $('apply').textContent=`Show ${l.length} ${l.length===1?'neighborhood':'neighborhoods'}`;
-  const text=p=>city==='pdx'?`<p>${esc(p.pdxWhy)}</p>`:`<p>${esc(p.feel)}</p><p class="muted">${esc(p.who)}</p>`;
+  const text=p=>p[city+'Why']?`<p>${esc(p[city+'Why'])}</p>`:`<p>${esc(p.feel)}</p><p class="muted">${esc(p.who)}</p>`;
   const pair=e=>`<article class="pair"><div>${row(city+' base',e)}${on.flatMap(c=>e.to[c].map(m=>row(c+two(m),m.e))).join('')}</div><div>${text(e.rows[0])}${shownNotes(e).map(n=>`<small>${esc(n)}</small>`).join('')}</div></article>`;
   const group=(g,m)=>m.length?`<details class="group card" data-g="${g}"${opened.has(g)?' open':''}><summary>${icon('right')}<h3>${g}</h3><span>${m.length}</span></summary><div class="fold">${m.map(pair).join('')}</div></details>`:'';
   $('list').innerHTML=PARTS[city].map(g=>group(g,l.filter(e=>e.group===g))).join('')||'<div class="card group none"><p>No matches for that search.</p><button class="btn outline" id="clear">Show all</button></div>';
@@ -737,10 +764,10 @@ function index(){
 // of: how dark to shade a place, from 0 to 1, or null for no figure. A few places are far bigger than the rest,
 // so population uses a square root scale that stops at 30,000. Income runs from $35,000 to $200,000, where the survey stops.
 const TONES={
-  rent:{name:'Renters',by:'share of renters',ends:['Fewer renters','More renters'],of:e=>e.rent==null?null:e.rent/100,say:e=>e.rent==null?'':e.rent+'%'},
-  people:{name:'Population',by:'population',ends:['Fewer people','30,000 or more'],of:e=>Math.min(1,Math.sqrt((PEOPLE[e.id]??NEAR[e.id])/30000)),
+  rent:{name:'Renters',by:'share of renters',top:'Highest share of renters',low:'Lowest share of renters',val:e=>e.rent,ends:['Fewer renters','More renters'],of:e=>e.rent==null?null:e.rent/100,say:e=>e.rent==null?'':e.rent+'%'},
+  people:{name:'Population',by:'population',top:'Most people',low:'Fewest people',val:e=>PEOPLE[e.id],ends:['Fewer people','30,000 or more'],of:e=>Math.min(1,Math.sqrt((PEOPLE[e.id]??NEAR[e.id])/30000)),
     say:e=>{const n=PEOPLE[e.id]??NEAR[e.id];return n?(e.id in PEOPLE?'':'~')+n.toLocaleString('en-US'):'Almost none'}},
-  income:{name:'Median income',by:'median household income',ends:['$35,000','$200,000 or more'],of:e=>INCOME[e.id]?Math.min(1,(INCOME[e.id]-35000)/165000):null,
+  income:{name:'Median income',by:'median household income',top:'Highest median income',low:'Lowest median income',val:e=>INCOME[e.id],ends:['$35,000','$200,000 or more'],of:e=>INCOME[e.id]?Math.min(1,(INCOME[e.id]-35000)/165000):null,
     say:e=>{const n=INCOME[e.id];return n?n>200000?'$200k+':`$${n/1000}k`:''}}
 };
 let tone='rent';
@@ -759,14 +786,29 @@ $('draw').innerHTML=Object.entries(MAPS).map(([c,m])=>{
 for(const s of all('#draw .spot'))byId[s.dataset.place].spot=s;
 const box=e=>e.box??=e.spot.getBBox();
 let lit=[],big=null,grab=null,moved=false; // big: the city whose map is expanded
-const captions=()=>{for(const c in MAPS)$('cap-'+c).innerHTML=lit.filter(x=>x.city===c).map(x=>`<button data-open="${x.id}" aria-haspopup="dialog"><span>${esc(x.name)}</span>${cart(x)} <em>${x.spot?TONES[tone].say(x):'(off the map)'}</em></button>`).join('')};
+const captions=()=>{for(const c in MAPS)$('cap-'+c).innerHTML=lit.filter(x=>x.city===c).map(x=>`<button data-open="${x.id}" aria-haspopup="dialog"><span>${esc(x.name)}</span>${cart(x)} <em>${x.spot?TONES[tone].say(x):'(off the map)'}</em></button>`).join('');if(big)brief()};
+// What the panel beside an expanded map says: the lit neighborhood, how the city compares, and both ends of what the colors show
+const middle=l=>{l=l.filter(Boolean).sort((a,b)=>a-b);return l[l.length>>1]};
+function brief(){
+  const c=big,T=TONES[tone],drawn=sorted[c].filter(e=>e.spot),[e,...rest]=lit.filter(x=>x.city===c),ranked=way=>drawn.filter(x=>T.val(x)!=null).sort((a,b)=>way*(T.val(a)-T.val(b)));
+  const part=(t,html)=>`<section><h3>${t}</h3>${html}</section>`,row=(t,v)=>`<span class="rent"><span>${t}</span><span>${v}</span></span>`;
+  const links=l=>l.map(to).join(', '),like=(t,l)=>l.length?part(t,`<ul class="like">${l.join('')}</ul>`):'';
+  const five=l=>{if(!l.length)return `<p class="muted">No figures for ${CITY[c]}.</p>`;const more=l.slice(5).filter(x=>T.val(x)===T.val(l[4])).length;
+    return `<ol class="rank">${l.slice(0,5).map(x=>`<li><i style="--r:${depth(x)??0}"></i>${to(x)}<b>${T.say(x)}</b></li>`).join('')}</ol>${more?`<p>${more} more ${more===1?'ties':'tie'} with the last one.</p>`:''}`};
+  $('brief').innerHTML=`<div class="${c}">${e?`<section><div class="nm"><h3>${to(e)}</h3>${cart(e)}<span class="muted">${esc(e.area)}</span></div>${stats(e)}${own(e)}</section>`
+      +like('Most like',Object.keys(CITY).filter(o=>o!==c&&e.to[o]?.length).map(o=>`<li>${badge(CITY[o],o)}<span>${links(e.to[o].map(m=>m.e))}</span></li>`))
+      +like('Also outlined on this map',rest.map(x=>`<li>${to(x)}<span class="muted">${T.say(x)}</span></li>`)):''}`
+    +part(T.top,five(ranked(-1)))+part(T.low,five(ranked(1)))
+    +part(`The typical ${CITY[c]} neighborhood`,row('Population',`about <b>${(Math.round(middle(drawn.map(x=>PEOPLE[x.id]))/100)*100).toLocaleString('en-US')}</b>`)+(c==='edi'?'':row('Median income',`about <b>$${middle(drawn.map(x=>INCOME[x.id])).toLocaleString('en-US')}</b>`))
+      +row('Renters',`<b>${middle(drawn.map(x=>x.rent))}%</b>`)+(c==='edi'?'':row('Walkability',`<b>${Math.round(middle(drawn.map(x=>WALK[x.id])))}</b> of 20`))+`<p class="src">The middle value of the ${drawn.length} neighborhoods on this map.</p>`)+'</div>';
+}
 function tint(t){
   tone=t;const T=TONES[t];
   seg($('tones'),'tone',Object.entries(TONES).map(([k,v])=>[k,v.name]),t);
   for(const s of all('.city-map:not(.here) .spot')){const d=depth(byId[s.dataset.place]);s.classList.toggle('none',!d);s.style.setProperty('--r',d??0)}
   for(const c in MAPS)$('map-'+c).setAttribute('aria-label',`Map of ${CITY[c]} with ${Object.keys(MAPS[c].at).length} neighborhoods shaded by ${T.by}`);
   $('scale').innerHTML=`${T.ends[0]} <i></i> ${T.ends[1]}`;$('blank').hidden=t==='people';
-  const more={people:'Large areas often hold more people.',income:'Incomes are estimates.'}[t];$('aside').textContent=more??'';$('aside').hidden=!more;
+  const more={people:'Large areas often hold more people.',income:'Incomes are estimates, and cover only the US cities.'}[t];$('aside').textContent=more??'';$('aside').hidden=!more;
   captions();
 }
 function paint(e,hover){
@@ -780,8 +822,10 @@ function paint(e,hover){
 }
 // Names the lit places of one map. The expanded map also names every other place that has room
 function label(c){
-  const k=big===c?400/($('map-'+c).clientWidth||400):1,drawn=lit.filter(x=>x.city===c&&x.spot),map=$('map-'+c),tags=map.querySelector('.tags');
+  const span=$('map-'+c).clientWidth||400,k=big===c?400/span:Math.max(1,400/span),drawn=lit.filter(x=>x.city===c&&x.spot),map=$('map-'+c),tags=map.querySelector('.tags');
   map.style.setProperty('--k',k);
+  // The names of the water keep clear of the map's edges
+  for(const t of map.querySelectorAll('.words')){const x=t.dataset.x??=t.getAttribute('x'),w=t.getComputedTextLength()/2+4*k;t.setAttribute('x',Math.min(400-w,Math.max(w,x)))}
   tags.innerHTML=drawn.map(x=>shape(at(x),'class="ring"',7)).join('')+drawn.map(x=>`<text class="tag" data-place="${x.id}">${esc(x.name)}</text>`).join('');
   // Names sit above their place, or below it at the top edge or where two would collide
   const used=[],texts=[...tags.querySelectorAll('text')],wide=texts.map(t=>t.getComputedTextLength()/2+6*k);
@@ -822,16 +866,50 @@ for(const d of [$('draw'),$('stage')]){
   d.addEventListener('click',e=>{const p=placeOf(e.target.matches('.tag')?e.target:under(e)??e.target);if(p){if(p.city===city)go(p.id);else paint(p);openDetail(p.id)}});
 }
 
-/* One map in a full panel. The panel borrows the map, its caption, the toggle and the key from the page,
-   leaves a gap of the same height behind so the page does not move, and gives them back when it closes */
+/* One map in a full panel. The panel borrows the map, the toggle and the key from the page,
+   leaves a gap of the same height behind so the page does not move, and gives them back when it closes.
+   The map grows out of its card on the way in and shrinks back into it on the way out */
 const ZOOMS=[1,1.5,2.25,3.5];
-let zoom=0,back=[];
-function lend(n,to){const gap=document.createElement('div');gap.style.cssText=`height:${n.offsetHeight||n.clientHeight}px;margin-top:${getComputedStyle(n).marginTop}`;n.replaceWith(gap);to.append(n);back.push(()=>gap.replaceWith(n))}
+let zoom=0,back=[],flights=[],resting='none'; // resting: where the panel beside the map is, if it is asked to fold away while still opening
+function lend(n,to){const gap=document.createElement('div'),{marginTop,order}=getComputedStyle(n);gap.style.cssText=`height:${n.offsetHeight||n.clientHeight}px;margin-top:${marginTop};order:${order}`;n.replaceWith(gap);to.append(n);back.push(()=>gap.replaceWith(n));return gap}
 function expand(c){
-  const map=$('map-'+c),side=$('beside'),fig=map.parentNode;$('btitle').textContent=CITY[c];$('big').className=c;
-  lend(map,$('stage'));lend(document.querySelector('.tone'),side);lend(fig.querySelector('figcaption'),side);lend(document.querySelector('.mkey'),side);
-  big=c;zoom=0;$('big').showModal();fit();
+  const map=$('map-'+c),side=$('lent');$('btitle').textContent=CITY[c];$('big').className=c;
+  const from=map.getBoundingClientRect();gapFor=lend(map,$('stage'));lend(document.querySelector('.tone'),side);lend(document.querySelector('.mkey'),side);
+  big=c;zoom=0;brief();$('big').showModal();$('beside').scrollTop=0;fit();
+  if(!calm.matches)fly([from,cut(from,$('big'))],[map.getBoundingClientRect(),cut($('big'),$('big'))],420,'cubic-bezier(.3,.7,.2,1)',[0,1]);
 }
+// The part of the panel to show, as a crop: all of it, or where a map sits in its card, which rounds only the top corners
+let gapFor;
+function cut(to,d){
+  const a=d.getBoundingClientRect(),b=to===d?a:to,round=to===d?getComputedStyle(d).borderTopLeftRadius:'24px 24px 0 0';
+  return `inset(${b.top-a.top}px ${a.right-b.right}px ${a.bottom-b.bottom}px ${b.left-a.left}px round ${round})`;
+}
+// Moves the map from one place on screen to another while the panel around it opens up or closes in.
+// Each end is where the map is and how much of the panel shows. In the panel, the map stays inside its frame.
+function fly(a,b,duration,easing,[dim,lit]){
+  const d=$('big'),map=$('map-'+big),m=map.getBoundingClientRect(),f=$('frame').getBoundingClientRect(),opts={duration,easing,fill:'both'};
+  const pose=(r,inFrame)=>{const k=r.width/m.width,c=inFrame?[f.top-r.top,r.right-f.right,r.bottom-f.bottom,f.left-r.left].map(v=>v/k+'px').join(' '):'0px';
+    return {transformOrigin:'0 0',transform:`translate(${r.left-m.left}px,${r.top-m.top}px) scale(${k})`,clipPath:`inset(${c})`}};
+  // The panel beside the map opens out from its edge just behind the map, and folds away ahead of it
+  const s=$('beside'),off=matchMedia('(max-width:640px)').matches?'translateY(100%)':'translateX(100%)',was=resting;resting='none';
+  d.classList.add('flying');
+  flights=[d.animate([{clipPath:a[1]},{clipPath:b[1]}],opts),map.animate([pose(a[0],dim),pose(b[0],lit)],opts),
+    ...[d.querySelector('.top'),$('zoom')].map(x=>x.animate([{opacity:dim},{opacity:lit}],opts)),
+    s.animate([{transform:lit?off:was},{transform:lit?'none':off}],lit?{...opts,delay:120}:{...opts,duration:240,easing:'cubic-bezier(.5,0,.8,.4)'})];
+  return Promise.all(flights.map(f=>f.finished)).then(settle,()=>{});
+}
+function settle(){flights.splice(0).forEach(a=>a.cancel());$('big').classList.remove('flying')}
+// Close the expanded map. Asking again while it shrinks closes it at once
+function shrink(){
+  const d=$('big');if(!big)return;
+  if(calm.matches||d.classList.contains('going'))return land();
+  const map=$('map-'+big),now=map.getBoundingClientRect(),shown=flights.length?getComputedStyle(d).clipPath:cut(d,d);resting=getComputedStyle($('beside')).transform;
+  settle();zoom=0;fit();d.classList.add('going');
+  const g=gapFor.getBoundingClientRect(),to={left:g.left,top:g.top,right:g.right,bottom:g.top+g.width*1.2,width:g.width};
+  fly([now,shown],[to,cut(to,d)],320,'cubic-bezier(.4,0,.2,1)',[1,0]).then(()=>{if(d.classList.contains('going'))land()});
+}
+function land(){$('big').close();home()}
+const shut=d=>d===$('big')?shrink():d.close();
 // Sizes the map to the panel times the zoom, keeping the same spot in the middle
 function fit(){
   if(!big)return;
@@ -840,10 +918,14 @@ function fit(){
   s.scrollTo({left:mx*s.scrollWidth-s.clientWidth/2,top:my*s.scrollHeight-s.clientHeight/2,behavior:'instant'});
   s.classList.toggle('far',zoom>0);$('closer').disabled=zoom===ZOOMS.length-1;$('wider').disabled=!zoom;label(big);
 }
-$('big').addEventListener('close',()=>{
-  const c=big,map=$('map-'+c);big=null;map.style.width='';back.splice(0).reverse().forEach(f=>f());label(c);paint(cur);document.querySelector(`[data-expand=${c}]`).focus({preventScroll:true});
-});
-addEventListener('resize',fit);
+function home(){
+  const c=big,map=$('map-'+c),soft=$('big').classList.contains('going');settle();$('big').classList.remove('going');
+  big=null;map.style.width='';back.splice(0).reverse().forEach(f=>f());label(c);paint(cur);document.querySelector(`[data-expand=${c}]`).focus({preventScroll:true});
+  if(soft)for(const x of map.parentNode.children)if(x!==map&&!x.matches('figcaption'))x.animate([{opacity:0},{}],200);
+}
+$('big').addEventListener('cancel',e=>{e.preventDefault();shrink()});
+$('big').addEventListener('close',()=>{if(big&&!$('big').open)home()});
+addEventListener('resize',()=>{fit();for(const c in MAPS)if(c!==big)label(c)});
 // Drag to move a zoomed map with a mouse. Touch scrolls it by itself
 $('stage').addEventListener('pointerdown',e=>{moved=false;if(e.pointerType==='mouse'&&!e.button&&zoom)grab=[e.clientX+$('stage').scrollLeft,e.clientY+$('stage').scrollTop,e.clientX,e.clientY]});
 addEventListener('pointermove',e=>{if(!grab||!moved&&Math.hypot(e.clientX-grab[2],e.clientY-grab[3])<5)return;moved=true;$('stage').classList.add('drag');$('stage').scrollTo({left:grab[0]-e.clientX,top:grab[1]-e.clientY,behavior:'instant'})});
@@ -867,14 +949,13 @@ function detail(){
   const e=byId[trail.at(-1)],c=e.city,a=ABOUT[e.id],sea=c==='sea',rank=m=>m.more?sea?'Also similar':'Closest match':m.second?'Second match':'First match';
   const part=(title,html)=>`<section><h3>${title}</h3>${html}</section>`,hits=(o,f)=>[...e.to[o],...sea&&o==='sf'?e.more??[]:[]].map(f).join('');
   const list=(t,i,l)=>`<section class="${t.toLowerCase()}"><h3>${t}</h3><ul>${l.map(x=>`<li>${icon(i)}${esc(x)}</li>`).join('')}</ul></section>`,[pros,cons]=PROS[e.id];
-  let body=`${own(e)}${part('Race and ethnicity',race(e))}${part('Third places',spots(e))}<div class="pc">${list('Pros','plus',pros)}${list('Cons','minus',cons)}</div>`;
-  if(sea)for(const o of ['sf','pdx'])body+=part('In '+CITY[o],hits(o,m=>hit(o+two(m),m.e,rank(m),o==='pdx'&&!m.second?m.p.pdxWhy:'')));
+  let body=`${own(e)}${part('Race and ethnicity',race(e))}${part('Third places',spots(e))}${part('Bars',bars(e))}<div class="pc">${list('Pros','plus',pros)}${list('Cons','minus',cons)}</div>`;
+  if(sea)for(const o of AWAY)body+=part('In '+CITY[o],hits(o,m=>hit(o+two(m),m.e,rank(m),m.second?'':m.p[o+'Why'])));
   else{
-    const o=c==='pdx'?'sf':'pdx';
-    body+=part('In Seattle',hits('sea',m=>hit('sea',m.e,rank(m),m.p.feel+'. '+m.p.who)))
-      +part(`In ${CITY[o]}, by way of Seattle`,hits(o,m=>hit(o,m.e,'Through '+to(m.via),o==='pdx'?m.p.pdxWhy:'')));
+    body+=part('In Seattle',hits('sea',m=>hit('sea',m.e,rank(m),m.p.feel+'. '+m.p.who)));
+    for(const o of AWAY)if(o!==c)body+=part(`In ${CITY[o]}, by way of Seattle`,hits(o,m=>hit(o,m.e,'Through '+to(m.via),m.p[o+'Why'])));
   }
-  const n=notes(e,c!=='pdx',c!=='sf');
+  const n=notes(e,sea||c==='sf',['pdx','edi'].filter(o=>sea||o===c));
   if(e.id in NEAR)n.push('This place has no official border, so its population is everyone within a quarter mile');
   if(n.length)body+=part('About the figures',`<ul class="notes">${n.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`);
   $('dname').textContent=e.name;$('dname').className='name';$('dwhere').className=c;
@@ -900,7 +981,7 @@ async function copy(){
 function go(id,scroll){cur=byId[id];show();paint(cur);address(id);if(scroll)$('match').scrollIntoView()}
 const carries={
   open:openDetail,
-  close:(_,b)=>b.closest('dialog').close(),
+  close:(_,b)=>shut(b.closest('dialog')),
   go(id){const inPanel=$('panel').open;if(inPanel)$('panel').close();go(id,!inPanel)},
   city(c){if(c!==city){setBase(c);address(cur.id)}save('base',chosen=c)},
   part(p){part=p;opened.add(p);list()},
@@ -928,7 +1009,7 @@ const named={
   }
 };
 // What each toggle group changes. The new content slides in from the side its button is on. The maps change color in place.
-const STIRS={city:'#result .side,#result .fine,#figs .card,#list>*,#idx>*',from:'#idx>*',part:'#list>*',show:'#list>*',sort:'#list>*',tone:'.map figcaption em,#big figcaption em,#scale,#aside'};
+const STIRS={city:'#result .side,#result .fine,#figs .card,#list>*,#idx>*',from:'#idx>*',part:'#list>*',show:'#list>*',sort:'#list>*',tone:'.map figcaption em,.rank li,#scale,#aside'};
 function stir(k,way){
   if(calm.matches)return;
   let n=0;
@@ -938,7 +1019,7 @@ function stir(k,way){
   }
 }
 document.addEventListener('click',e=>{
-  if(e.target.matches('dialog'))return e.target.close();
+  if(e.target.matches('dialog'))return shut(e.target);
   const b=e.target.closest('button,.to');if(!b)return;
   if(b.matches('.to')){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();return openDetail(b.dataset.open)}
   const [k,v]=Object.entries(b.dataset)[0]??[],l=k in STIRS?[...b.parentElement.children]:[],way=l.indexOf(b)-l.findIndex(x=>x.getAttribute('aria-pressed')==='true');

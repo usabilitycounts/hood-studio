@@ -1,0 +1,61 @@
+# Six third places, then five bars, for every Edinburgh place. Names as OpenStreetMap has them; name=shown when the page shows it differently.
+old-town|Scottish Poetry Library;Fruitmarket;The People's Story Museum;Central Library;Mimi's Little Bakehouse;The Elephant House|The Holyrood 9A;Whistle Binkies;The World's End;The Mitre;Whiski
+grassmarket-cowgate|National Library of Scotland;National Museum of Scotland;Armchair Books;Baristo;Thomas J. Walls;Edinburgh Books|Sandy Bell's;The White Hart Inn;Fiddler's Arms;The Captains Bar;Greyfriars Bobby
+new-town|Scottish National Portrait Gallery;National Gallery;Waterstones;Lowdown Coffee;Leo's Beanery;The Cobbled Roastery|Guildford Arms;The Alexander Graham Bell;The Standing Order;The Amber Rose;Nightcap
+west-end|Cairngorm;Library of Mistakes;Thistle Tavern Games Hub;Fopp;fauna;The Next Chapter|Teuchters;The Voyage of Buck;Ghillie-Dhu;Mathers Bar;The Fox and Faun
+broughton|McDonald Road Library;Topping & Company Booksellers;Artisan Roast;McNaughtan's Bookshop;Santu Roastery;The Nook|The Street;The Cask and Barrel;The Barony Bar;Uno Mas;Pickles
+tollcross|Filmhouse;Cameo Picturehouse;Games Hub;Assai Records;Cupp;Black Rabbit|Bennets Bar;Blue Blazer;Cloisters Bar;The Hanging Bat;Red Squirrel
+fountainbridge|Edinburgh Printmakers;Loudon's Cafe & Bakery;Fir Espresso Bar;The Coffee Cave;La Barantine;Tollcross Community Centre|Lochrin Rooftop Bar;Marcos Pool Hall and Pizza Bar;Thomson's Bar;The Raging Bull;The Festival
+quartermile|Söderberg;Peter Bell Books;Main Point Books;Pavilion Cafe;Bedlam Theatre;The Breakfast Bothy|The Wee Red Bar;Doctors;Dragonfly;Brauhaus;West Port Oracle
+haymarket|Haymarket Café by L&G;Milk Cafe;Nomad;Fountainbridge Library;Coates Cafe;Modern Two|Ryries;The Jolly Botanist;Platform 5;The Wee Vault;Malones
+dean-village|Modern One;Modern Two;Dean Village Coffee House;Paolozzi’s Kitchen;Cairngorm;Constable Coffee|Panda & Sons;The Stockbridge Tap;The Green Room;The Westroom;Le Di-Vin
+southside|Southside Community Centre;The Queen's Hall;Festival Theatre;Black Medicine Coffee Co;Uplands Roast Coffee;Press Coffee|The Auld Hoose;Pear Tree;56 North;Southsider;The Doghouse
+stockbridge|Stockbridge Library;Golden Hare Books;Rare Birds Book Shop;Stockbridge Market;Artisan Roast;Cowan & Sons|The Bailie;The Antiquary;St Bernards Bar;Hectors;The Last Word
+canonmills|The Bearded Baker;Singapore Coffee House;St Columba's Hospice Bookshop;The Gently Mad Book Shop & Bookbinder;Betty & George;Crumbs Cafe|One Canon Mills;The Orchard;O’Connor’s;Clark's Bar;Cumberland Bar
+comely-bank|Twelve Triangles;Two Children Coffee;Mimi's Bakehouse;Shelter Scotland Bookshop;The Pastry Section;Rare Birds Book Shop|The Raeburn;Hectors;The Stockbridge Tap;The Captain Darling;The Bailie
+inverleith|RBGE Inverleith House;Terrace Café;The Atelier Gallery;Milk;Montagu Deli;The Gently Mad Book Shop & Bookbinder|The Orchard;The Oak & Ember;One Canon Mills;The Raeburn;The Stockbridge Tap
+leith-walk|McDonald Road Library;Vinyl Villains;Elm Row Cafe Bistro;Renroc;Kuna Café and Bakery;Folks Café|Joseph Pearce;The Windsor;The Mash Tun;Jeremiah's Taproom;The Harp & Castle
+easter-road|The Out of the Blue Drill Hall=Out of the Blue Drill Hall;Urban Jungle Brunch Room;Word of Mouth Bistro Cafe;Storries Home Bakery;275 cafe;Collective Space|The Tourmalet;Iona Bar;Persevere;Otherworld;Boundary Bar
+abbeyhill|Edinburgh Palette;Out of the Blue Abbeymount Studios;Red Kite Café;Fortitude Coffee;Cherry's Cafe;Bark & Brew|Bellfield Taproom;The Safari Lounge;The Regent;The Artisan;The Hoppy
+leith|Leith Public Library;Argonaut Books;Leith Theatre;Ancient Robot Games;Artisan Coffee Leith;Printworks Coffee Company|Teuchters Landing;Roseleaf;Nobles;Nauticus;The Granary
+bonnington|The Biscuit Factory;Choose Books;Ancient Robot Games;Mademoiselle Macaron;100 Watt Cafe;Leith Public Library|Cold Town Brewery;Pilot;Campervan Brewery Tap Room;The Bonnington;Coal Yard Tap
+newhaven|Heart of Newhaven Community;Edinburgh Sculpture Workshop;porto & fi;Milk;La Cîme Deli;The Haven|The Starbank Inn;Old Chain Pier;The Harbour Inn;Prom Bar;Dreadnought
+trinity|Iona Cafe;Mr Eion, Coffee Roaster;Edinburgh Sculpture Workshop;Choose Books;Masons Bakery;Leith Public Library|Old Chain Pier;The Starbank Inn;The Oak & Ember;The Fort;Coal Yard Tap
+granton|Granton:hub=Granton Hub;Granton Library;Royston Wardieburn Community Centre;The Pitt;The Kilted Donut;Longshot Coffee|The Anchor Inn;Pulp Friction;Old Chain Pier;Urban Bar & Grill;The Starbank Inn
+muirhouse|North Edinburgh Arts;Muirhouse Library;Muirhouse Community Centre;West Pilton Neighbourhood Centre;NEA Café;The Pitt|Ferry Boat Bar;The Norhet;Ye Olde Inn;Pulp Friction;The Scottish Engineer
+davidson-s-mains|Mimi's Bakehouse;Boardwalk Beach Club;Munro Community Centre;Cafe Frokada;Coffee & Churros;Muirhouse Library|Ye Olde Inn;The Norhet;Cramond Inn;The Clermiston;Ferry Boat Bar
+cramond|The Maltings;The Harbour;Coffee & Churros;Boardwalk Beach Club;Envelope & Bacon;Cloudberry|Cramond Inn;The Norhet;Ye Olde Inn;Mid Yoken Pub;The Clermiston
+barnton|Envelope & Bacon;Cloudberry;Bayne's;Cafe Frokada;Munro Community Centre;The Drumbrae Library Hub|Mid Yoken Pub;Ye Olde Inn;The Clermiston;Cramond Inn;The Brewbar Lounge
+blackhall|Cloudberry;Red Truck Bistro;Taste Café;Mimi's Bakehouse;Drylaw Neighbourhood Centre;Modern Two|The Scottish Engineer;Ye Olde Inn;Urban Bar & Grill;The Raeburn;The Norhet
+bruntsfield|The Edinburgh Bookshop;Artisan Roast;Thorne Records;The Bonnie Barista;Typewronger Books;Margot|The Golf Tavern;Montpeliers;Decanter;Piggs;The Belfry
+merchiston|Church Hill Theatre;Edinburgh Larder;Cafe Vera;Heart & Bottle;The Edinburgh Bookshop;Dominion Cinema|The Merlin;Montpeliers;Decanter;The Polwarth Tavern;The Canny Man's
+polwarth|Fountainbridge Library;Cineworld;Café Florentin;Cafe48;Bell Bottom Eatery;St Brides Centre|The Polwarth Tavern;The Fountain;The Golden Rule;The Caley Sample Room;The Athletic Arms
+marchmont|Sciennes Arts Hub;Amnesty Bookshop;Book Lovers Bookshop;Doodles;Detour Espresso;Toast|The Earl of Marchmont;Argyle Bar;Steel Coulson Southside;Cellar Monkey;Black Ivy
+morningside|Dominion Cinema;Morningside Library;Oxfam Bookshop;RoundSquare Roastery Coffee House;Leaf & Bean;Söderberg|The Canny Man's;The Hermitage;Bennets;The Merlin;The Waiting Room
+grange|Newington Library;The Birchwood;Kiva coffee;Cuthbert’s;Amnesty Bookshop;The Earl Grange Cafe|Old Bell Inn;John Leslie;Argyle Bar;The Earl of Marchmont;Swany's
+blackford|KB Café;Leaf & Bean;Noreen and Kenneth Murray Library;The Arcade Cafe;The Magnet;Cockburn Geological Museum|Mayfield Commonroom;The Hermitage;Old Bell Inn;The Waiting Room;Bennets
+newington|Summerhall;Tills Bookshop;Heliocentric Records;Soup Smiths Deli;101 Bakery;Salisbury Centre|The Royal Dick;The Salisbury Arms;The Southern;Drouthy Neebors;The Abbey
+liberton|Inch House Community Centre;South Neighbourhood Office and Library;Braid Hills Golf Centre Coffee Shop;Goodtrees Neighbourhood Centre;Goodfellow & Steven;Waterstones|Robins Nest;Stable Bar;Mayfield Commonroom;The Waverley Inn;Grey Horse
+gilmerton|Gilmerton Library;Gilmerton Community Centre;Nana's Cafe;The Bridge;Valley Park Community Centre;Goodtrees Neighbourhood Centre|Mechanic Arms;Edinburgh Cider Co.;The Old Colliery;Robins Nest;The Waverley Inn
+little-france|Aroma;Moredun Library;Goodtrees Neighbourhood Centre;Castleview Centre;Craigmillar Library;Bridgend Farmhouse|Robins Nest;Edmonstone Inn;Oman's;Mechanic Arms;Edinburgh Cider Co.
+fairmilehead|Cobbs;Café 360;Breadstix;Pentland;Oxgangs Library;Braid Hills Golf Centre Coffee Shop|The Steading;Hunter's Tryst;Stable Bar;Good Companions;The Hermitage
+oxgangs|Oxgangs Library;Cafe @ ONC;Colinton Mains Community Centre;OCC Hub;Mathiesons Bakers;Greenlaw Rig Community Centre|Good Companions;Hunter's Tryst;Colinton Inn;The Spylaw;The Hermitage
+colinton|Colinton Library;Munro;Olive Deli and Post;The Swing Cafe;Molly's Deli;Juniper Green Village Hall|The Spylaw;Colinton Inn;Tanners;Kinleith Mill;The Woodhall Arms
+craiglockhart|Canalside Cafe;Water of Leith Visitor Centre Cafe;Mon Ami Edinburgh;The Pavilion at Myreside;Hill City Brew;Colinton Mains Community Centre|Village Inn;Gray's Mill;Colinton Inn;The Spylaw;The Kingsknowe
+dalry|St Brides Centre;Twelve Triangles;Pourboy;Chapter One;WASPS Artists' Studios;Fountainbridge Library|Dickens;Bensons Bar;Ryries;The Athletic Arms;Haymarket
+gorgie|Heart of Midlothian Museum;Balgreen Library;The Forge;The Koffee Pot;Presko;The Bonnie Barrista|The Caley Sample Room;The Athletic Arms;Tynecastle Arms;Luckies;Stratfords
+shandon|Hill City Brew;Brews & Bites Cafe;The Terrace Cafe;Cafe48;The Forge;Fountainbridge Library|The Caley Sample Room;Gray's Mill;Ardmillan Hotel;The Athletic Arms;The Golden Rule
+stenhouse|Balgreen Library;Carrickvale Community Centre;Four Square Park Cafe;Sitooterie;The Glass Room;Space Kitchen|Luckies;The Laich;Village Inn;The Terrace;Silver Wing
+longstone|Longstone Community Centre;Water of Leith Visitor Centre Cafe;Mon Ami Edinburgh;Oz Cafe;Parkhead Bakers;Space Kitchen|Village Inn;The Kingsknowe;Silver Wing;The Laich;Luckies
+murrayfield|Roseburn Cafe;Modern Two;Cocobean Cafe;Balgreen Library;The Rosebean;Saughtonhall Community Association|Murrayfield Bar & Kitchen;Roseburn Bar;The Scottish Engineer;Bensons Bar;Eighteen 74 Bar
+corstorphine|Corstorphine Library;Almond River Records;Corstorphine Community Centre;Dower House Cafe;Mimi's Bakehouse;The Village Café|The Torfin;White Lady;Corstorphine Inn;Little Rascal;Winstons
+clermiston|The Drumbrae Library Hub;The Rannoch Centre;Munro Community Centre;Cafe Frokada;Bayne's;Almond River Records|The Clermiston;Mid Yoken Pub;Ye Olde Inn;Little Rascal;The Tarbet
+edinburgh-park|Waterstones;The Glass Cafe;Mimi's Bakehouse;Niko*s Espresso Bar=Niko's Espresso Bar;Breadwinner Bakery;Almond River Records|The Brewbar Lounge;Edinburgh Beer Factory;The Tarbet;Corstorphine Inn;Artful Dodger
+sighthill|Sighthill Library;Gate 55;Paddle Café;The Bridge Community Café;Wester Hailes Library;Breadwinner Bakery|Edinburgh Beer Factory;Artful Dodger;Silver Wing;Westsider;The Kingsknowe
+wester-hailes|Wester Hailes Library;The Bridge Community Café;Community Wellbeing Space;Sighthill Library;ODEON MULTIPLEX CINEMA=Odeon;Oz Cafe|Westsider;Silver Wing;Tanners;The Kingsknowe;Artful Dodger
+portobello|Bellfield Community Hub;The Portobello Bookshop;Portobello Library;Portobello Community Centre;PortaLibri;The Beach House|The Portobello Tap;The Esplanade;Smith & Gertrude;The Foresters Guild;The Rusty Seagull
+joppa|Bellfield Community Hub;Portobello and Joppa Parish Church Hall;Rising Tide;Twelve Triangles;Coillesdene Community Hall;The Porty Light Box|The Ormelie Tavern;Dougal's;Smith & Gertrude;Portobello Bar;The Rusty Seagull
+duddingston|The Garden Room;Bingham Community Centre;Artspace;Craigmillar Library;Cafe 42;Portobello Library|Sheep Heid Inn;Oman's;The Foresters Guild;Smith & Gertrude;Portobello Bar
+craigmillar|Craigmillar Library;Castleview Centre;The Venchie Centre;Bridgend Farmhouse;Cafe K;The Richmond Cafe|Oman's;Edmonstone Inn;Sheep Heid Inn;Robins Nest;Grey Horse
+restalrig|Craigentinny Community Centre;Piershill Library;The Hub Grub Cafe;Fudi - Swiss Bakery;Red Kite Café;Edinburgh Palette|Logan’s Rest;The Scottie Pub;The Ball Room;The Hoppy;Porters Bar
+seafield|Craigentinny Community Centre;Dalila's;The Beach House Bakery;Fudi - Swiss Bakery;The Hub Grub Cafe;Piershill Library|The Finch;The Links Tavern;Diggers Leith;Nobles;Nauticus

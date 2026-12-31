@@ -49,4 +49,4 @@ if __name__ == '__main__':
                 xs, ys = zip(*(p for r in R for p in r)); W, E, S, N = min(xs), max(xs), min(ys), max(ys)
                 show(prefix+i, [(n, g) for x, y, n, g in every if any(n) and W <= x <= E and S <= y <= N and inside(x, y, R)])
             else: show(prefix+i, [(n, g) for x, y, n, g in every if any(n) and away(x, y, v) <= 400])
-        show('WHOLE CITY', [(n, g) for x, y, n, g in every if any(n) and any(inside(x, y, r) for k, r in named.items() if k != 'Southcenter')])
+        show('WHOLE CITY', [(n, g) for x, y, n, g in every if any(n) and any(inside(x, y, r) for k, r in named.items() if k != 'White Center')])

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Turns the three city boundary files into ../maps.js. Run: python3 make_maps.py
-seattle.geojson also holds Southcenter, which is in the city of Tukwila (its Tukwila Urban Center outline, from gisportal.tukwilawa.gov).
+seattle.geojson also holds White Center, which is just outside the city (its census designated place outline, from tigerweb.geo.census.gov).
 A place is drawn from the named areas below, or as a dot (lon, lat) where the city has no matching area."""
 import json, math, pathlib
 H = pathlib.Path(__file__).parent; W, T = 400, 480      # every map frame, in its own units
@@ -15,7 +15,7 @@ SEA = {'capitol-hill': 'Broadway,Stevens', 'downtown': 'Central Business Distric
  'west-seattle-junction': (-122.3868, 47.5613), 'alki': 'Alki',
  'montlake': 'Montlake', 'wedgwood-view-ridge': 'Wedgwood,View Ridge', 'maple-leaf': 'Maple Leaf', 'crown-hill': 'Crown Hill', 'bitter-lake': 'Bitter Lake', 'mount-baker': 'Mount Baker',
  'seward-park': 'Seward Park', 'othello': (-122.2813, 47.5379), 'fauntleroy': 'Fauntleroy', 'high-point': 'High Point', 'delridge': 'North Delridge',
- 'southcenter': 'Southcenter'}
+ 'white-center': 'White Center'}
 SF = {'castro': 'Castro', 'mission-valencia': 'Mission', 'fidi-union-square': 'Financial District,Downtown / Union Square', 'ferry-building-fisherman-s-wharf': 'Fishermans Wharf,Northern Waterfront',
  'soma': 'South of Market', 'polk': 'Polk Gulch', 'jackson-square': (-122.4028, 37.7966), 'chinatown': 'Chinatown', 'japantown': 'Japantown', 'mission-bay': 'Mission Bay',
  'lower-nob-hill': 'Lower Nob Hill', 'fillmore': 'Western Addition', 'civic-center-hayes-valley': 'Civic Center,Hayes Valley', 'pacific-heights': 'Pacific Heights', 'sea-cliff': 'Seacliff',
@@ -93,7 +93,7 @@ def build(file, key, places, prefix, pad, tol=.35, frame=None):
         at[prefix+i] = d([r for n, R in F if used.get(n) == i for r in R]) if isinstance(v, str) else [round(t, 1) for t in pr(v)]
         assert at[prefix+i], i
     return dict(rest=d([r for n, R in F if n not in used for r in R]), at=at), pr, F
-sea, ps, _ = build('seattle.geojson', 'S_HOOD', SEA, '', 6, frame=(-122.436, 47.4320, -122.236, 47.734))
+sea, ps, _ = build('seattle.geojson', 'S_HOOD', SEA, '', 6, frame=(-122.436, 47.4900, -122.236, 47.734))
 sf, pf, _ = build('sf.geojson', 'name', SF, 'sf-', 10, frame=(-122.516, 37.708, -122.357, 37.812))
 pdx, pp, PF = build('portland.geojson', 'NAME', PDX, 'pdx-', 12)
 land = lambda pr, L: 'M' + 'L'.join('%s %s' % tuple(f(t) for t in pr(p)) for p in L) + 'Z'
